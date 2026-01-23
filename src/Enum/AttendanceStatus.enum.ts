@@ -4,5 +4,5 @@ export enum AttendanceStatus {
   HALF_DAY_ABSENT = 'HALF_DAY_ABSENT',
   HALF_DAY_PRESENT = 'HALF_DAY_PRESENT',
   HOLIDAY = 'HOLIDAY',
-  ABSENT = 'ABSENT'
+  ABSENT = 'ABSENT',
 }
