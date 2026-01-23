@@ -1,0 +1,300 @@
+{
+  "totalRecords": 30,
+  "data": [
+    {
+      "employeeName": "Rahul Sharma",
+      "employeeCode": "0468",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-12-20",
+      "endDate": "2025-12-22",
+      "applicationDate": "2025-12-15",
+      "isApproved": true,
+      "remarks": "Family function"
+    },
+    {
+      "employeeName": "Neha Verma",
+      "employeeCode": "0470",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-12-10",
+      "endDate": "2025-12-11",
+      "applicationDate": "2025-12-09",
+      "isApproved": true,
+      "remarks": "Viral fever"
+    },
+    {
+      "employeeName": "Rohit Mehta",
+      "employeeCode": "0481",
+      "leaveType": "Work From Home",
+      "subType": null,
+      "startDate": "2025-12-05",
+      "endDate": "2025-12-05",
+      "applicationDate": "2025-12-04",
+      "isApproved": true,
+      "remarks": "Internet outage"
+    },
+
+    {
+      "employeeName": "Adharv K. Kumar",
+      "employeeCode": "0460",
+      "leaveType": "Paternity Leave",
+      "subType": null,
+      "startDate": "2025-11-10",
+      "endDate": "2025-11-17",
+      "applicationDate": "2025-11-07",
+      "isApproved": true,
+      "remarks": "Newborn childcare"
+    },
+    {
+      "employeeName": "Kunal Arora",
+      "employeeCode": "0483",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-11-15",
+      "endDate": "2025-11-16",
+      "applicationDate": "2025-11-14",
+      "isApproved": true,
+      "remarks": "High fever"
+    },
+    {
+      "employeeName": "Saurabh Tiwari",
+      "employeeCode": "0487",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-11-20",
+      "endDate": "2025-11-22",
+      "applicationDate": "2025-11-10",
+      "isApproved": true,
+      "remarks": "Family travel"
+    },
+
+    {
+      "employeeName": "Anjali Saini",
+      "employeeCode": "0478",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-10-28",
+      "endDate": "2025-10-28",
+      "applicationDate": "2025-10-27",
+      "isApproved": true,
+      "remarks": "Personal errand"
+    },
+    {
+      "employeeName": "Ritika Malhotra",
+      "employeeCode": "0490",
+      "leaveType": "Work From Home",
+      "subType": null,
+      "startDate": "2025-10-18",
+      "endDate": "2025-10-18",
+      "applicationDate": "2025-10-17",
+      "isApproved": true,
+      "remarks": "Home relocation"
+    },
+    {
+      "employeeName": "Nitin Bansal",
+      "employeeCode": "0494",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-10-05",
+      "endDate": "2025-10-06",
+      "applicationDate": "2025-10-04",
+      "isApproved": true,
+      "remarks": "Seasonal flu"
+    },
+
+    {
+      "employeeName": "Pooja Mehra",
+      "employeeCode": "0485",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-09-12",
+      "endDate": "2025-09-15",
+      "applicationDate": "2025-09-01",
+      "isApproved": true,
+      "remarks": "Vacation"
+    },
+    {
+      "employeeName": "Aman Khanna",
+      "employeeCode": "0496",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-09-20",
+      "endDate": "2025-09-21",
+      "applicationDate": "2025-09-19",
+      "isApproved": true,
+      "remarks": "Food poisoning"
+    },
+    {
+      "employeeName": "Deepak Joshi",
+      "employeeCode": "0499",
+      "leaveType": "Work From Home",
+      "subType": null,
+      "startDate": "2025-09-05",
+      "endDate": "2025-09-05",
+      "applicationDate": "2025-09-04",
+      "isApproved": true,
+      "remarks": "Power outage"
+    },
+
+    {
+      "employeeName": "Simran Kaur",
+      "employeeCode": "0502",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-08-20",
+      "endDate": "2025-08-22",
+      "applicationDate": "2025-08-10",
+      "isApproved": true,
+      "remarks": "Family wedding"
+    },
+    {
+      "employeeName": "Harsh Vardhan",
+      "employeeCode": "0505",
+      "leaveType": "Work From Home",
+      "subType": null,
+      "startDate": "2025-08-12",
+      "endDate": "2025-08-12",
+      "applicationDate": "2025-08-11",
+      "isApproved": true,
+      "remarks": "Plumber visit"
+    },
+
+    {
+      "employeeName": "Rahul Sharma",
+      "employeeCode": "0468",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-07-15",
+      "endDate": "2025-07-16",
+      "applicationDate": "2025-07-14",
+      "isApproved": true,
+      "remarks": "Food poisoning"
+    },
+    {
+      "employeeName": "Neha Verma",
+      "employeeCode": "0470",
+      "leaveType": "Work From Home",
+      "subType": null,
+      "startDate": "2025-07-10",
+      "endDate": "2025-07-10",
+      "applicationDate": "2025-07-09",
+      "isApproved": true,
+      "remarks": "Internet outage"
+    },
+    {
+      "employeeName": "Kunal Arora",
+      "employeeCode": "0483",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-07-01",
+      "endDate": "2025-07-03",
+      "applicationDate": "2025-06-20",
+      "isApproved": true,
+      "remarks": "Family visit"
+    },
+
+    {
+      "employeeName": "Ritika Malhotra",
+      "employeeCode": "0490",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-06-15",
+      "endDate": "2025-06-16",
+      "applicationDate": "2025-06-14",
+      "isApproved": true,
+      "remarks": "Migraine"
+    },
+    {
+      "employeeName": "Aman Khanna",
+      "employeeCode": "0496",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-06-05",
+      "endDate": "2025-06-08",
+      "applicationDate": "2025-05-25",
+      "isApproved": true,
+      "remarks": "Vacation"
+    },
+    {
+      "employeeName": "Simran Kaur",
+      "employeeCode": "0502",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-06-18",
+      "endDate": "2025-06-19",
+      "applicationDate": "2025-06-17",
+      "isApproved": true,
+      "remarks": "Seasonal flu"
+    },
+
+    {
+      "employeeName": "Harsh Vardhan",
+      "employeeCode": "0505",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-05-15",
+      "endDate": "2025-05-18",
+      "applicationDate": "2025-05-01",
+      "isApproved": true,
+      "remarks": "Vacation"
+    },
+    {
+      "employeeName": "Deepak Joshi",
+      "employeeCode": "0499",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-05-10",
+      "endDate": "2025-05-11",
+      "applicationDate": "2025-05-09",
+      "isApproved": true,
+      "remarks": "Stomach infection"
+    },
+
+    {
+      "employeeName": "Saurabh Tiwari",
+      "employeeCode": "0487",
+      "leaveType": "Work From Home",
+      "subType": null,
+      "startDate": "2025-04-20",
+      "endDate": "2025-04-20",
+      "applicationDate": "2025-04-19",
+      "isApproved": true,
+      "remarks": "Electricity maintenance"
+    },
+    {
+      "employeeName": "Nitin Bansal",
+      "employeeCode": "0494",
+      "leaveType": "Annual Leave",
+      "subType": "Personal Leave",
+      "startDate": "2025-04-10",
+      "endDate": "2025-04-12",
+      "applicationDate": "2025-03-30",
+      "isApproved": true,
+      "remarks": "Family travel"
+    },
+
+    {
+      "employeeName": "Pooja Mehra",
+      "employeeCode": "0485",
+      "leaveType": "Work From Home",
+      "subType": null,
+      "startDate": "2025-03-22",
+      "endDate": "2025-03-22",
+      "applicationDate": "2025-03-21",
+      "isApproved": true,
+      "remarks": "Internet outage"
+    },
+    {
+      "employeeName": "Rohit Mehta",
+      "employeeCode": "0481",
+      "leaveType": "Sick Leave",
+      "subType": null,
+      "startDate": "2025-03-12",
+      "endDate": "2025-03-13",
+      "applicationDate": "2025-03-11",
+      "isApproved": true,
+      "remarks": "Viral infection"
+    }
+  ]
+}

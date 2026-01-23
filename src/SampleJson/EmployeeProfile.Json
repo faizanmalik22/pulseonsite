@@ -1,0 +1,135 @@
+{
+  "totalRecords": 14,
+  "data": [
+    {
+      "employeeName": "Rahul Sharma",
+      "employeeCode": "0468",
+      "project": "Admiral Digital Marketing",
+      "designation": "SEO Analyst",
+      "reportingManager": "Alok Kumar Gupta",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-03-10"
+    },
+    {
+      "employeeName": "Neha Verma",
+      "employeeCode": "0470",
+      "project": "Shared Services",
+      "designation": "SEO Analyst",
+      "reportingManager": "Alok Kumar Gupta",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-03-10"
+    },
+    {
+      "employeeName": "Rohit Mehta",
+      "employeeCode": "0481",
+      "project": "Admiral Digital Marketing",
+      "designation": "Content Strategist",
+      "reportingManager": "Alok Kumar Gupta",
+      "probationStatus": "Confirmed",
+      "probationDueDate": null
+    },
+
+    {
+      "employeeName": "Adharv K. Kumar",
+      "employeeCode": "0460",
+      "project": "Admiral Solutions",
+      "designation": "Security Analyst",
+      "reportingManager": "A. A. Singh",
+      "probationStatus": "Confirmed",
+      "probationDueDate": null
+    },
+    {
+      "employeeName": "Kunal Arora",
+      "employeeCode": "0483",
+      "project": "Cyber Defense Platform",
+      "designation": "SOC Engineer",
+      "reportingManager": "A. A. Singh",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-04-15"
+    },
+    {
+      "employeeName": "Saurabh Tiwari",
+      "employeeCode": "0487",
+      "project": "Admiral Security Operations",
+      "designation": "Incident Response Analyst",
+      "reportingManager": "A. A. Singh",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-05-20"
+    },
+
+    {
+      "employeeName": "Anjali Saini",
+      "employeeCode": "0478",
+      "project": "Admiral UK - Azure Cloud Infrastructure",
+      "designation": "Assistant Product Manager",
+      "reportingManager": "Girish Kumar",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-05-03"
+    },
+    {
+      "employeeName": "Ritika Malhotra",
+      "employeeCode": "0490",
+      "project": "Cloud Transformation Program",
+      "designation": "Product Owner",
+      "reportingManager": "Girish Kumar",
+      "probationStatus": "Confirmed",
+      "probationDueDate": null
+    },
+    {
+      "employeeName": "Nitin Bansal",
+      "employeeCode": "0494",
+      "project": "Azure Migration Project",
+      "designation": "Cloud Engineer",
+      "reportingManager": "Girish Kumar",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-06-12"
+    },
+
+    {
+      "employeeName": "Pooja Mehra",
+      "employeeCode": "0485",
+      "project": "Enterprise Applications",
+      "designation": "Business Analyst",
+      "reportingManager": "Sandeep Malhotra",
+      "probationStatus": "Confirmed",
+      "probationDueDate": null
+    },
+    {
+      "employeeName": "Aman Khanna",
+      "employeeCode": "0496",
+      "project": "ERP Modernization",
+      "designation": "Functional Consultant",
+      "reportingManager": "Sandeep Malhotra",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-07-05"
+    },
+    {
+      "employeeName": "Deepak Joshi",
+      "employeeCode": "0499",
+      "project": "Finance Automation",
+      "designation": "System Analyst",
+      "reportingManager": "Sandeep Malhotra",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-06-30"
+    },
+
+    {
+      "employeeName": "Simran Kaur",
+      "employeeCode": "0502",
+      "project": "Talent Acquisition",
+      "designation": "HR Executive",
+      "reportingManager": "Priya Nair",
+      "probationStatus": "In Progress",
+      "probationDueDate": "2025-04-25"
+    },
+    {
+      "employeeName": "Harsh Vardhan",
+      "employeeCode": "0505",
+      "project": "People Operations",
+      "designation": "HR Business Partner",
+      "reportingManager": "Priya Nair",
+      "probationStatus": "Confirmed",
+      "probationDueDate": null
+    }
+  ]
+}

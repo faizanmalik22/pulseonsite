@@ -1,0 +1,8 @@
+export enum AttendanceStatus {
+  PRESENT = 'PRESENT',
+  LEAVE = 'LEAVE',
+  HALF_DAY_ABSENT = 'HALF_DAY_ABSENT',
+  HALF_DAY_PRESENT = 'HALF_DAY_PRESENT',
+  HOLIDAY = 'HOLIDAY',
+  ABSENT = 'ABSENT'
+}

@@ -1,0 +1,117 @@
+{
+  "nominations": [
+    {
+      "employee": "Rahul Sharma",
+      "employeeCode": "0468",
+      "month": "March",
+      "year": 2025,
+      "citation": "Exceptional contribution to SEO campaign optimization and consistent high performance.",
+      "nominatedBy": "Girish.Rawat@admiralindia.com"
+    },
+    {
+      "employee": "Neha Verma",
+      "employeeCode": "0470",
+      "month": "February",
+      "year": 2025,
+      "citation": "Outstanding delivery quality and proactive ownership of critical SEO projects.",
+      "nominatedBy": "Girish.Rawat@admiralindia.com"
+    },
+    {
+      "employee": "Anjali Saini",
+      "employeeCode": "0478",
+      "month": "March",
+      "year": 2025,
+      "citation": "Excellent leadership, product planning, and stakeholder communication.",
+      "nominatedBy": "Girish.Rawat@admiralindia.com"
+    },
+    {
+      "employee": "Adharv K. Kumar",
+      "employeeCode": "0460",
+      "month": "January",
+      "year": 2025,
+      "citation": "Strong ownership of security audits and infrastructure compliance.",
+      "nominatedBy": "Girish.Rawat@admiralindia.com"
+    },
+
+    {
+      "employee": "Rohit Mehta",
+      "employeeCode": "0481",
+      "month": "April",
+      "year": 2025,
+      "citation": "Excellent dashboard development and analytical insights.",
+      "nominatedBy": "Aalok.Gupta@admiralindia.com"
+    },
+    {
+      "employee": "Kunal Arora",
+      "employeeCode": "0483",
+      "month": "May",
+      "year": 2025,
+      "citation": "Outstanding DevOps automation and infrastructure optimization.",
+      "nominatedBy": "Aalok.Gupta@admiralindia.com"
+    },
+    {
+      "employee": "Ritika Malhotra",
+      "employeeCode": "0490",
+      "month": "June",
+      "year": 2025,
+      "citation": "Exceptional HR process streamlining and employee engagement initiatives.",
+      "nominatedBy": "Neeraj.Malhotra@admiralindia.com"
+    },
+    {
+      "employee": "Saurabh Tiwari",
+      "employeeCode": "0487",
+      "month": "July",
+      "year": 2025,
+      "citation": "Excellent backend optimization and deployment automation.",
+      "nominatedBy": "Neeraj.Malhotra@admiralindia.com"
+    },
+    {
+      "employee": "Pooja Mehra",
+      "employeeCode": "0485",
+      "month": "August",
+      "year": 2025,
+      "citation": "Outstanding finance reporting and compliance management.",
+      "nominatedBy": "Girish.Rawat@admiralindia.com"
+    },
+    {
+      "employee": "Nitin Bansal",
+      "employeeCode": "0494",
+      "month": "September",
+      "year": 2025,
+      "citation": "Exceptional audit management and taxation process improvements.",
+      "nominatedBy": "Neeraj.Malhotra@admiralindia.com"
+    },
+    {
+      "employee": "Aman Khanna",
+      "employeeCode": "0496",
+      "month": "October",
+      "year": 2025,
+      "citation": "Outstanding network optimization and system uptime improvements.",
+      "nominatedBy": "Aalok.Gupta@admiralindia.com"
+    },
+    {
+      "employee": "Deepak Joshi",
+      "employeeCode": "0499",
+      "month": "November",
+      "year": 2025,
+      "citation": "Exceptional infrastructure scaling and security upgrades.",
+      "nominatedBy": "Aalok.Gupta@admiralindia.com"
+    },
+    {
+      "employee": "Simran Kaur",
+      "employeeCode": "0502",
+      "month": "December",
+      "year": 2025,
+      "citation": "Excellent customer handling and SLA management.",
+      "nominatedBy": "Girish.Rawat@admiralindia.com"
+    },
+    {
+      "employee": "Harsh Vardhan",
+      "employeeCode": "0505",
+      "month": "January",
+      "year": 2026,
+      "citation": "Outstanding firewall audit and infrastructure hardening.",
+      "nominatedBy": "Neeraj.Malhotra@admiralindia.com"
+    }
+  ]
+}

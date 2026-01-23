@@ -1,0 +1,275 @@
+{
+  "totalRecords": 32,
+  "data": [
+    {
+      "employeeName": "Rahul Sharma",
+      "employeeCode": "0468",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "ABSENT",
+      "workFromHome": false,
+      "remark": "Sick leave without prior intimation"
+    },
+    {
+      "employeeName": "Neha Verma",
+      "employeeCode": "0470",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "LEAVE",
+      "workFromHome": false,
+      "remark": "Approved planned leave"
+    },
+    {
+      "employeeName": "Rohit Mehta",
+      "employeeCode": "0481",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Worked from office"
+    },
+    {
+      "employeeName": "Anjali Saini",
+      "employeeCode": "0478",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "ABSENT",
+      "workFromHome": false,
+      "remark": "No attendance marked"
+    },
+    {
+      "employeeName": "Adharv K. Kumar",
+      "employeeCode": "0460",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "HOLIDAY",
+      "workFromHome": false,
+      "remark": "Company declared holiday"
+    },
+
+    {
+      "employeeName": "Kunal Arora",
+      "employeeCode": "0483",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Client delivery work"
+    },
+
+    {
+      "employeeName": "Saurabh Tiwari",
+      "employeeCode": "0487",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "WFH",
+      "workFromHome": true,
+      "remark": "Remote deployment activity"
+    },
+
+    {
+      "employeeName": "Ritika Malhotra",
+      "employeeCode": "0490",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "HR documentation work"
+    },
+
+    {
+      "employeeName": "Nitin Bansal",
+      "employeeCode": "0494",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "LEAVE",
+      "workFromHome": false,
+      "remark": "Medical leave"
+    },
+
+    {
+      "employeeName": "Pooja Mehra",
+      "employeeCode": "0485",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Finance reporting"
+    },
+
+    {
+      "employeeName": "Aman Khanna",
+      "employeeCode": "0496",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "WFH",
+      "workFromHome": true,
+      "remark": "Home relocation"
+    },
+
+    {
+      "employeeName": "Deepak Joshi",
+      "employeeCode": "0499",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Infrastructure upgrade"
+    },
+
+    {
+      "employeeName": "Simran Kaur",
+      "employeeCode": "0502",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Customer support operations"
+    },
+
+    {
+      "employeeName": "Harsh Vardhan",
+      "employeeCode": "0505",
+      "attendanceDate": "2026-01-19",
+      "day": "Monday",
+      "attendanceStatus": "WFH",
+      "workFromHome": true,
+      "remark": "Network maintenance"
+    },
+
+    {
+      "employeeName": "Rahul Sharma",
+      "employeeCode": "0468",
+      "attendanceDate": "2026-01-16",
+      "day": "Friday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Full day in office"
+    },
+    {
+      "employeeName": "Neha Verma",
+      "employeeCode": "0470",
+      "attendanceDate": "2026-01-16",
+      "day": "Friday",
+      "attendanceStatus": "WFH",
+      "workFromHome": true,
+      "remark": "Remote work approved"
+    },
+    {
+      "employeeName": "Anjali Saini",
+      "employeeCode": "0478",
+      "attendanceDate": "2026-01-16",
+      "day": "Friday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Client meetings"
+    },
+    {
+      "employeeName": "Adharv K. Kumar",
+      "employeeCode": "0460",
+      "attendanceDate": "2026-01-16",
+      "day": "Friday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Security audit work"
+    },
+
+    {
+      "employeeName": "Rohit Mehta",
+      "employeeCode": "0481",
+      "attendanceDate": "2026-01-16",
+      "day": "Friday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Data analytics dashboard"
+    },
+
+    {
+      "employeeName": "Kunal Arora",
+      "employeeCode": "0483",
+      "attendanceDate": "2026-01-15",
+      "day": "Thursday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "DevOps deployment"
+    },
+    {
+      "employeeName": "Ritika Malhotra",
+      "employeeCode": "0490",
+      "attendanceDate": "2026-01-15",
+      "day": "Thursday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Payroll verification"
+    },
+
+    {
+      "employeeName": "Saurabh Tiwari",
+      "employeeCode": "0487",
+      "attendanceDate": "2026-01-15",
+      "day": "Thursday",
+      "attendanceStatus": "WFH",
+      "workFromHome": true,
+      "remark": "Remote patch deployment"
+    },
+
+    {
+      "employeeName": "Pooja Mehra",
+      "employeeCode": "0485",
+      "attendanceDate": "2026-01-14",
+      "day": "Wednesday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Monthly closure"
+    },
+    {
+      "employeeName": "Nitin Bansal",
+      "employeeCode": "0494",
+      "attendanceDate": "2026-01-14",
+      "day": "Wednesday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Tax compliance checks"
+    },
+
+    {
+      "employeeName": "Aman Khanna",
+      "employeeCode": "0496",
+      "attendanceDate": "2026-01-14",
+      "day": "Wednesday",
+      "attendanceStatus": "WFH",
+      "workFromHome": true,
+      "remark": "VPN maintenance"
+    },
+
+    {
+      "employeeName": "Deepak Joshi",
+      "employeeCode": "0499",
+      "attendanceDate": "2026-01-14",
+      "day": "Wednesday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Server performance tuning"
+    },
+
+    {
+      "employeeName": "Simran Kaur",
+      "employeeCode": "0502",
+      "attendanceDate": "2026-01-14",
+      "day": "Wednesday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Customer escalation handling"
+    },
+
+    {
+      "employeeName": "Harsh Vardhan",
+      "employeeCode": "0505",
+      "attendanceDate": "2026-01-14",
+      "day": "Wednesday",
+      "attendanceStatus": "PRESENT",
+      "workFromHome": false,
+      "remark": "Firewall audit"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "holidays": [
+    {
+      "type": "National Holiday",
+      "name": "New Year Day",
+      "weekday": "Thursday",
+      "date": "2026-01-01"
+    },
+    { "type": "Festival", "name": "Lohri", "weekday": "Tuesday", "date": "2026-01-13" },
+    { "type": "Festival", "name": "Makar Sankranti", "weekday": "Wednesday", "date": "2026-01-14" },
+    {
+      "type": "National Holiday",
+      "name": "Republic Day",
+      "weekday": "Monday",
+      "date": "2026-01-26"
+    },
+    { "type": "Festival", "name": "Vasant Panchami", "weekday": "Monday", "date": "2026-02-02" },
+    { "type": "Festival", "name": "Maha Shivratri", "weekday": "Wednesday", "date": "2026-02-18" },
+    { "type": "Festival", "name": "Holi", "weekday": "Tuesday", "date": "2026-03-03" },
+    { "type": "Festival", "name": "Ram Navami", "weekday": "Thursday", "date": "2026-03-26" },
+    { "type": "Festival", "name": "Mahavir Jayanti", "weekday": "Thursday", "date": "2026-04-02" },
+    { "type": "Festival", "name": "Good Friday", "weekday": "Friday", "date": "2026-04-03" },
+    { "type": "Festival", "name": "Ambedkar Jayanti", "weekday": "Tuesday", "date": "2026-04-14" },
+    { "type": "Festival", "name": "Eid-ul-Fitr", "weekday": "Saturday", "date": "2026-04-18" },
+    { "type": "Festival", "name": "Buddha Purnima", "weekday": "Friday", "date": "2026-05-01" },
+    {
+      "type": "Festival",
+      "name": "Eid-ul-Adha (Bakrid)",
+      "weekday": "Tuesday",
+      "date": "2026-06-23"
+    },
+
+    { "type": "Festival", "name": "Muharram", "weekday": "Thursday", "date": "2026-07-30" },
+
+    {
+      "type": "National Holiday",
+      "name": "Independence Day",
+      "weekday": "Saturday",
+      "date": "2026-08-15"
+    },
+    { "type": "Festival", "name": "Raksha Bandhan", "weekday": "Saturday", "date": "2026-08-29" },
+    { "type": "Festival", "name": "Janmashtami", "weekday": "Friday", "date": "2026-09-04" },
+
+    { "type": "Festival", "name": "Ganesh Chaturthi", "weekday": "Tuesday", "date": "2026-09-15" },
+
+    { "type": "Festival", "name": "Gandhi Jayanti", "weekday": "Friday", "date": "2026-10-02" },
+    {
+      "type": "Festival",
+      "name": "Dussehra (Vijaya Dashami)",
+      "weekday": "Tuesday",
+      "date": "2026-10-20"
+    },
+
+    { "type": "Festival", "name": "Diwali", "weekday": "Friday", "date": "2026-11-13" },
+    { "type": "Festival", "name": "Govardhan Puja", "weekday": "Saturday", "date": "2026-11-14" },
+    { "type": "Festival", "name": "Bhai Dooj", "weekday": "Sunday", "date": "2026-11-15" },
+
+    {
+      "type": "Festival",
+      "name": "Guru Nanak Jayanti",
+      "weekday": "Tuesday",
+      "date": "2026-11-24"
+    },
+
+    { "type": "Festival", "name": "Christmas", "weekday": "Friday", "date": "2026-12-25" }
+  ]
+}
