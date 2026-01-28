@@ -1,18 +1,22 @@
-import { Component, OnInit } from '@angular/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { Component, OnInit, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 
 import { TableComponent, TableColumn } from '../../Shared/table/table';
 
+interface AttendanceRecord {
+  totalRecords: number;
+  data: any[];
+}
+
 @Component({
   selector: 'app-table-test',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, TableComponent],
-  templateUrl: './table-test.html'
+  imports: [CommonModule, TableComponent],
+  templateUrl: './table-test.html',
 })
 export class TableTest implements OnInit {
-
-  attendanceData: any[] = [];
+  attendanceData = signal<any[]>([]);
 
   columns: TableColumn[] = [
     { field: 'employeeName', header: 'Employee Name' },
@@ -20,16 +24,19 @@ export class TableTest implements OnInit {
     { field: 'attendanceDate', header: 'Date' },
     { field: 'attendanceStatus', header: 'Status' },
     { field: 'workFromHome', header: 'WFH' },
-    { field: 'remark', header: 'Remark' }
+    { field: 'remark', header: 'Remark' },
   ];
 
   constructor(private http: HttpClient) {}
 
   ngOnInit() {
-    this.http
-      .get<any[]>('SampleJson/AttendanceStatus.json')
-      .subscribe(data => {
-        this.attendanceData = data;
-      });
+    this.http.get<AttendanceRecord>('SampleJson/AttendanceStatus.json').subscribe({
+      next: (response) => {
+        this.attendanceData.set(response.data ?? []);
+      },
+      error: (error) => {
+        console.error('Error fetching attendance data:', error);
+      },
+    });
   }
 }
