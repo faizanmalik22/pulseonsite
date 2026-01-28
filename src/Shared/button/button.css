@@ -1,0 +1,9 @@
+.my-button {
+  background-color: #100dad !important;
+  border-color: #6a0dad !important;
+  color: white !important;
+}
+
+.my-button:hover {
+  background-color: #580b9e !important;
+}
