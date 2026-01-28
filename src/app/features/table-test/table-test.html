@@ -1,3 +1,20 @@
 <h2>Attendance Table (Shared Component Test)</h2>
 
-<app-table [data]="attendanceData()" [columns]="columns" [rowsPerPage]="5"> </app-table>
+<label for="rowsPerPage">Rows per page:</label>
+<select id="rowsPerPage" [(ngModel)]="selectedRowsPerPage" (change)="onRowsPerPageChange()">
+  <option *ngFor="let option of rowsPerPageOptions" [value]="option">{{ option }}</option>
+</select>
+
+<app-table [data]="pagedData" [columns]="columns" [rowsPerPage]="selectedRowsPerPage"> </app-table>
+
+<!-- Simple pagination buttons -->
+<div style="margin-top: 10px">
+  <button (click)="prevPage()" [disabled]="currentPage === 0">Previous</button>
+  <button
+    (click)="nextPage()"
+    [disabled]="(currentPage + 1) * selectedRowsPerPage >= attendanceData().length"
+  >
+    Next
+  </button>
+  <span> Page {{ currentPage + 1 }} </span>
+</div>
