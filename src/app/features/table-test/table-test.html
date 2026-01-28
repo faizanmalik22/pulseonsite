@@ -1,20 +1,58 @@
-<h2>Attendance Table (Shared Component Test)</h2>
+<h2>Attendance Table (PrimeNG)</h2>
 
-<label for="rowsPerPage">Rows per page:</label>
-<select id="rowsPerPage" [(ngModel)]="selectedRowsPerPage" (change)="onRowsPerPageChange()">
-  <option *ngFor="let option of rowsPerPageOptions" [value]="option">{{ option }}</option>
+<label>Rows per page:</label>
+
+<select title="rows" [ngModel]="rowsPerPage()" (ngModelChange)="rowsPerPage.set($event)">
+  <option *ngFor="let option of rowsPerPageOptions" [value]="option">
+    {{ option }}
+  </option>
 </select>
 
-<app-table [data]="pagedData" [columns]="columns" [rowsPerPage]="selectedRowsPerPage"> </app-table>
+<p-table
+  #table
+  [value]="attendanceData()"
+  [paginator]="true"
+  [rows]="rowsPerPage()"
+  [rowsPerPageOptions]="rowsPerPageOptions"
+  responsiveLayout="scroll"
+  [globalFilterFields]="['employeeName', 'employeeCode', 'attendanceStatus']"
+  [sortMode]="'multiple'"
+>
+  <!-- Search -->
+  <ng-template pTemplate="caption">
+    <input
+      pInputText
+      type="text"
+      placeholder="Search..."
+      (input)="table.filterGlobal($any($event.target).value, 'contains')"
+    />
+  </ng-template>
 
-<!-- Simple pagination buttons -->
-<div style="margin-top: 10px">
-  <button (click)="prevPage()" [disabled]="currentPage === 0">Previous</button>
-  <button
-    (click)="nextPage()"
-    [disabled]="(currentPage + 1) * selectedRowsPerPage >= attendanceData().length"
-  >
-    Next
-  </button>
-  <span> Page {{ currentPage + 1 }} </span>
-</div>
+  <!-- Header -->
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="employeeName">Name <p-sortIcon field="employeeName"></p-sortIcon></th>
+      <th pSortableColumn="employeeCode">Code <p-sortIcon field="employeeCode"></p-sortIcon></th>
+      <th pSortableColumn="attendanceDate">
+        Date <p-sortIcon field="attendanceDate"></p-sortIcon>
+      </th>
+      <th pSortableColumn="attendanceStatus">
+        Status <p-sortIcon field="attendanceStatus"></p-sortIcon>
+      </th>
+      <th pSortableColumn="workFromHome">WFH</th>
+      <th>Remark</th>
+    </tr>
+  </ng-template>
+
+  <!-- Body -->
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.employeeName }}</td>
+      <td>{{ row.employeeCode }}</td>
+      <td>{{ row.attendanceDate }}</td>
+      <td>{{ row.attendanceStatus }}</td>
+      <td>{{ row.workFromHome }}</td>
+      <td>{{ row.remark }}</td>
+    </tr>
+  </ng-template>
+</p-table>
