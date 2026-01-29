@@ -1,11 +1,12 @@
-import { Component, Input, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, Signal, signal, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableModule, Table } from 'primeng/table';
-import { HttpClient } from '@angular/common/http';
 
-interface AttendanceRecord {
-  totalRecords: number;
-  data: any[];
+export interface TableColumn {
+  field: string;
+  header: string;
+  sortable?: boolean;
+  type?: 'text' | 'date' | 'boolean';
 }
 
 @Component({
@@ -15,20 +16,20 @@ interface AttendanceRecord {
   templateUrl: './table.html',
   styleUrl: './table.css',
 })
-export class TableComponent implements OnInit {
-  attendanceData = signal<any[]>([]);
+export class TableComponent {
+  @ViewChild('table') table!: Table;
 
-  rowsPerPageOptions = [5, 10, 20, 50];
+  /** Signals from parent */
+  @Input({ required: true }) data!: Signal<any[]>;
+  @Input() rows!: Signal<number>;
 
-  // signal-based state
-  rowsPerPage = signal(5);
+  /** Normal inputs */
+  @Input() columns: TableColumn[] = [];
+  @Input() rowsPerPageOptions = [5, 10, 20, 50];
+  @Input() globalFilterFields: string[] = [];
 
-  constructor(private http: HttpClient) {}
-
-  ngOnInit() {
-    this.http.get<AttendanceRecord>('SampleJson/AttendanceStatus.json').subscribe({
-      next: (res) => this.attendanceData.set(res.data ?? []),
-      error: (err) => console.error(err),
-    });
+  filterGlobal(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+    this.table.filterGlobal(value, 'contains');
   }
 }

@@ -1,48 +1,48 @@
 <p-table
   #table
-  [value]="attendanceData()"
+  [value]="data()"
+  [rows]="rows?.() ?? 5"
   [paginator]="true"
-  [rows]="rowsPerPage()"
   [rowsPerPageOptions]="rowsPerPageOptions"
-  responsiveLayout="scroll"
-  [globalFilterFields]="['employeeName', 'employeeCode', 'attendanceStatus']"
-  [sortMode]="'multiple'"
+  [globalFilterFields]="globalFilterFields"
+  sortMode="multiple"
 >
   <!-- Search -->
   <ng-template pTemplate="caption">
-    <input
-      pInputText
-      type="text"
-      placeholder="Search..."
-      (input)="table.filterGlobal($any($event.target).value, 'contains')"
-    />
+    <input pInputText type="text" placeholder="Search..." (input)="filterGlobal($event)" />
   </ng-template>
 
   <!-- Header -->
   <ng-template pTemplate="header">
     <tr>
-      <th pSortableColumn="employeeName">Name <p-sortIcon field="employeeName"></p-sortIcon></th>
-      <th pSortableColumn="employeeCode">Code <p-sortIcon field="employeeCode"></p-sortIcon></th>
-      <th pSortableColumn="attendanceDate">
-        Date <p-sortIcon field="attendanceDate"></p-sortIcon>
+      <th
+        *ngFor="let col of columns"
+        [pSortableColumn]="col.sortable === false ? undefined : col.field"
+      >
+        {{ col.header }}
+        <p-sortIcon *ngIf="col.sortable !== false" [field]="col.field"> </p-sortIcon>
       </th>
-      <th pSortableColumn="attendanceStatus">
-        Status <p-sortIcon field="attendanceStatus"></p-sortIcon>
-      </th>
-      <th pSortableColumn="workFromHome">WFH</th>
-      <th>Remark</th>
     </tr>
   </ng-template>
 
   <!-- Body -->
   <ng-template pTemplate="body" let-row>
     <tr>
-      <td>{{ row.employeeName }}</td>
-      <td>{{ row.employeeCode }}</td>
-      <td>{{ row.attendanceDate }}</td>
-      <td>{{ row.attendanceStatus }}</td>
-      <td>{{ row.workFromHome }}</td>
-      <td>{{ row.remark }}</td>
+      <td *ngFor="let col of columns">
+        <ng-container [ngSwitch]="col.type">
+          <span *ngSwitchCase="'boolean'">
+            {{ row[col.field] ? 'Yes' : 'No' }}
+          </span>
+
+          <span *ngSwitchCase="'date'">
+            {{ row[col.field] | date: 'yyyy-MM-dd' }}
+          </span>
+
+          <span *ngSwitchDefault>
+            {{ row[col.field] }}
+          </span>
+        </ng-container>
+      </td>
     </tr>
   </ng-template>
 </p-table>
