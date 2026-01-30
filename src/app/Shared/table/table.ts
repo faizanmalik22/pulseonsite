@@ -18,6 +18,12 @@ export interface TableColumn {
   styleUrl: './table.css',
 })
 export class TableComponent {
+  ptTable = {
+      thead : {class : 'my-header'},
+      bodyRow : {class : 'my-row'},
+      bodyCell: { class: 'my-cell' }
+  };
+  
   @ViewChild('table') table!: Table;
 
   /** Signals from parent */

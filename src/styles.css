@@ -1,2 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+.p-datatable .my-header{
+    background-color: #003f87;
+    color: white;
+    font-weight: 600;
+}
+
+.p-datatable .my-row {
+  text-align: left;
+}
+
+/* Cell-level styling (padding goes HERE) */
+.p-datatable .my-cell {
+  padding: 20px;
+  text-align: left;
+}
