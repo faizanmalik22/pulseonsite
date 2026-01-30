@@ -33,10 +33,8 @@ export class TableComponent {
   currentRows = signal<number>(5);
   currentPage = signal<number>(0);
 
-  constructor() {
-    if (this.rows) {
-      this.currentRows.set(this.rows());
-    }
+  ngOnInit() {
+    this.currentRows.set(this.rows());
   }
 
   onRowsChange(event: any) {

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { TableColumn, TableComponent } from '../../shared/table/table';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
@@ -15,6 +15,8 @@ interface AttendanceRecord {
   styleUrl: './attendance.css',
 })
 export class Attendance implements OnInit {
+  private http = inject(HttpClient);
+
   attendanceData = signal<any[]>([]);
   rows = signal(5);
 
@@ -26,6 +28,7 @@ export class Attendance implements OnInit {
     {
       field: 'attendanceDisplayDate',
       header: 'Attendance Date',
+      type: 'date',
     },
     {
       field: 'attendanceStatus',
@@ -52,25 +55,14 @@ export class Attendance implements OnInit {
 
   globalFilterFields = ['employeeName', 'employeeCode', 'attendanceStatus'];
 
-  constructor(private http: HttpClient) {}
-
   ngOnInit() {
     this.http.get<AttendanceRecord>('SampleJson/AttendanceStatus.json').subscribe({
-      // next: (res) => this.attendanceData.set(res.data ?? []),
       next: (res) => {
-        const transformed = (res.data ?? []).map((row) => {
-          const date = new Date(row.attendanceDate);
-          const formattedDate = date.toISOString().split('T')[0];
-          const day = date.toLocaleDateString('en-US', {
-            weekday: 'long',
-          });
-          return {
-            ...row,
-            // combined fields for name + code and date + day
-            employeeDisplay: `${row.employeeName} (${row.employeeCode})`,
-            attendanceDisplayDate: `${formattedDate} - ${day}`,
-          };
-        });
+        const transformed = (res.data ?? []).map((row) => ({
+          ...row,
+          employeeDisplay: `${row.employeeName} (${row.employeeCode})`,
+          attendanceDisplayDate: new Date(row.attendanceDate),
+        }));
         this.attendanceData.set(transformed);
       },
       error: (err) => console.error(err),

@@ -21,7 +21,7 @@
   [value]="data()"
   showGridlines
   [tableStyle]="{ 'min-width': '50rem' }"
-  [rows]="rows?.() ?? 5"
+  [rows]="currentRows()"
   [paginator]="true"
   [rowsPerPageOptions]="rowsPerPageOptions"
   [globalFilterFields]="globalFilterFields"
@@ -65,7 +65,7 @@
 
             @case ('date') {
               <span>
-                {{ row[col.field] | date: 'yyyy-MM-dd' }}
+                {{ row[col.field] | date: 'dd-MM-yyyy' }} - {{ row[col.field] | date: 'EEEE' }}
               </span>
             }
 
@@ -82,7 +82,7 @@
 </p-table>
 
 <!-- Custom Paginator Below Table -->
-<div class="custom-paginator" *ngIf="(data()?.length ?? 0) > 0">
+<div class="custom-paginator" *ngIf="data().length > 0">
   <button class="paginator-button" [disabled]="!canGoPrevious()" (click)="handlePrevious()">
     Previous
   </button>

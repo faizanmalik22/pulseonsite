@@ -8,7 +8,7 @@ import { Card } from './shared/card/Card';
 @Component({
   standalone: true,
   selector: 'app-root',
-  imports: [RouterOutlet, Card, Attendance],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
