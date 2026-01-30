@@ -18,6 +18,7 @@
 
 <p-table
   #table
+  [pt] ="ptTable"
   [value]="data()"
   showGridlines
   [tableStyle]="{ 'min-width': '50rem' }"
@@ -27,6 +28,7 @@
   [globalFilterFields]="globalFilterFields"
   sortMode="multiple"
   paginatorPosition="bottom"
+  showGridlines [tableStyle]="{ 'min-width': '50rem' }"
 >
   <!-- Header -->
   <ng-template pTemplate="header">

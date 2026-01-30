@@ -36,6 +36,7 @@
 /* Table Styling */
 ::ng-deep .p-datatable {
   margin-bottom: 0;
+  
 }
 
 ::ng-deep .p-datatable .p-datatable-thead > tr > th {
@@ -58,17 +59,25 @@
   color: #333;
 }
 
-::ng-deep .p-datatable .p-datatable-tbody > tr:nth-child(odd) {
+/* ::ng-deep .p-datatable .p-datatable-tbody > tr:nth-child(odd) {
   background-color: #f9f9f9;
 }
 
 ::ng-deep .p-datatable .p-datatable-tbody > tr:nth-child(even) {
   background-color: #fff;
-}
+} */
 
 ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
   background-color: #f0f0f0;
 }
+
+/* Change gridline color */
+.p-datatable.p-datatable-gridlines th,
+.p-datatable.p-datatable-gridlines td {
+  border-color: #eceef0; /* your color */
+}
+
+
 
 /* Hide default PrimeNG paginator */
 ::ng-deep .p-paginator {
