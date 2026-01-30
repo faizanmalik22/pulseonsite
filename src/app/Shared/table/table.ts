@@ -7,7 +7,8 @@ export interface TableColumn {
   field: string;
   header: string;
   sortable?: boolean;
-  type?: 'text' | 'date' | 'boolean';
+  type?: 'text' | 'date' | 'boolean' | 'image';
+  imageMap?: Record<string, string>;
 }
 
 @Component({

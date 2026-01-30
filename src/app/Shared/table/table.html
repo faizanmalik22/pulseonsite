@@ -19,21 +19,20 @@
 <p-table
   #table
   [value]="data()"
-  [rows]="currentRows()"
+  showGridlines
+  [tableStyle]="{ 'min-width': '50rem' }"
+  [rows]="rows?.() ?? 5"
   [paginator]="true"
   [rowsPerPageOptions]="rowsPerPageOptions"
   [globalFilterFields]="globalFilterFields"
   sortMode="multiple"
   paginatorPosition="bottom"
 >
-
   <!-- Header -->
   <ng-template pTemplate="header">
     <tr>
       @for (col of columns; track col.field) {
-        <th
-          [pSortableColumn]="col.sortable === false ? undefined : col.field"
-        >
+        <th [pSortableColumn]="col.sortable === false ? undefined : col.field">
           {{ col.header }}
           @if (col.sortable !== false) {
             <p-sortIcon [field]="col.field"> </p-sortIcon>
@@ -49,16 +48,27 @@
       @for (col of columns; track col.field) {
         <td>
           @switch (col.type) {
+            @case ('image') {
+              <img
+                [src]="col.imageMap?.[row[col.field]]"
+                [alt]="row[col.field]"
+                width="18"
+                height="18"
+              />
+            }
+
             @case ('boolean') {
               <span>
                 {{ row[col.field] ? 'Yes' : 'No' }}
               </span>
             }
+
             @case ('date') {
               <span>
                 {{ row[col.field] | date: 'yyyy-MM-dd' }}
               </span>
             }
+
             @default {
               <span>
                 {{ row[col.field] }}
@@ -69,16 +79,11 @@
       }
     </tr>
   </ng-template>
-
 </p-table>
 
 <!-- Custom Paginator Below Table -->
 <div class="custom-paginator" *ngIf="(data()?.length ?? 0) > 0">
-  <button
-    class="paginator-button"
-    [disabled]="!canGoPrevious()"
-    (click)="handlePrevious()"
-  >
+  <button class="paginator-button" [disabled]="!canGoPrevious()" (click)="handlePrevious()">
     Previous
   </button>
 
@@ -94,11 +99,5 @@
     }
   </div>
 
-  <button
-    class="paginator-button"
-    [disabled]="!canGoNext()"
-    (click)="handleNext()"
-  >
-    Next
-  </button>
+  <button class="paginator-button" [disabled]="!canGoNext()" (click)="handleNext()">Next</button>
 </div>

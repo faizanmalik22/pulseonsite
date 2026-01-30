@@ -19,11 +19,34 @@ export class Attendance implements OnInit {
   rows = signal(5);
 
   attendanceColumns: TableColumn[] = [
-    { field: 'employeeName', header: 'Name' },
-    { field: 'employeeCode', header: 'Code' },
-    { field: 'attendanceDate', header: 'Date', type: 'date' },
-    { field: 'attendanceStatus', header: 'Status' },
-    { field: 'workFromHome', header: 'WFH', type: 'boolean' },
+    {
+      field: 'employeeDisplay',
+      header: 'Employee',
+    },
+    {
+      field: 'attendanceDisplayDate',
+      header: 'Attendance Date',
+    },
+    {
+      field: 'attendanceStatus',
+      header: 'Status',
+      type: 'image',
+      imageMap: {
+        PRESENT: 'img/right.svg',
+        ABSENT: 'img/cross.svg',
+        LEAVE: 'img/circle-l.svg',
+        WFH: 'img/circle-h.svg',
+      },
+    },
+    {
+      field: 'workFromHome',
+      header: 'WFH',
+      type: 'image',
+      imageMap: {
+        true: 'img/circle-h.svg',
+        false: 'img/cross.svg',
+      },
+    },
     { field: 'remark', header: 'Remark', sortable: false },
   ];
 
@@ -33,7 +56,23 @@ export class Attendance implements OnInit {
 
   ngOnInit() {
     this.http.get<AttendanceRecord>('SampleJson/AttendanceStatus.json').subscribe({
-      next: (res) => this.attendanceData.set(res.data ?? []),
+      // next: (res) => this.attendanceData.set(res.data ?? []),
+      next: (res) => {
+        const transformed = (res.data ?? []).map((row) => {
+          const date = new Date(row.attendanceDate);
+          const formattedDate = date.toISOString().split('T')[0];
+          const day = date.toLocaleDateString('en-US', {
+            weekday: 'long',
+          });
+          return {
+            ...row,
+            // combined fields for name + code and date + day
+            employeeDisplay: `${row.employeeName} (${row.employeeCode})`,
+            attendanceDisplayDate: `${formattedDate} - ${day}`,
+          };
+        });
+        this.attendanceData.set(transformed);
+      },
       error: (err) => console.error(err),
     });
   }
