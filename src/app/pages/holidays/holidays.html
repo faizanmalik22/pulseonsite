@@ -1,1 +1,15 @@
-<p>holidays works!</p>
+<div class="page-container">
+
+  <app-card [title]="'Holiday List - India (Calendar Year ' + currentYear + ')'">
+    
+    <app-table 
+      [data]="holidayData" 
+      [rows]="rows" 
+      [columns]="tableCols"
+      [globalFilterFields]="['name', 'type']"
+      [rowsPerPageOptions]="[5, 10, 20]">
+    </app-table>
+
+  </app-card>
+
+</div>

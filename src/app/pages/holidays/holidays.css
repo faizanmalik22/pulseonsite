@@ -1,0 +1,5 @@
+.page-container {
+  padding: 20px;
+  background-color: #f9f9f9;
+  min-height: 100vh; /* Makes the grey background fill the screen */
+}

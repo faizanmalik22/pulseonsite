@@ -1,11 +1,72 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { TableColumn, TableComponent } from '../../shared/table/table';
+import { HttpClient } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+
+interface AttendanceRecord {
+  totalRecords: number;
+  data: any[];
+}
 
 @Component({
   selector: 'app-attendance',
-  imports: [],
+  imports: [CommonModule, TableComponent],
   templateUrl: './attendance.html',
   styleUrl: './attendance.css',
 })
-export class Attendance {
+export class Attendance implements OnInit {
+  private http = inject(HttpClient);
 
+  attendanceData = signal<any[]>([]);
+  rows = signal(5);
+
+  attendanceColumns: TableColumn[] = [
+    {
+      field: 'employeeDisplay',
+      header: 'Employee',
+    },
+    {
+      field: 'attendanceDisplayDate',
+      header: 'Attendance Date',
+      type: 'date',
+    },
+    {
+      field: 'attendanceStatus',
+      header: 'Status',
+      type: 'image',
+      imageMap: {
+        PRESENT: 'img/right.svg',
+        ABSENT: 'img/cross.svg',
+        LEAVE: 'img/circle-l.svg',
+        HOLIDAY: 'img/circle-h.svg',
+        WFH: 'img/right.svg',
+      },
+    },
+    {
+      field: 'workFromHome',
+      header: 'WFH',
+      type: 'image',
+      imageMap: {
+        true: 'img/circle-h.svg',
+        false: 'img/cross.svg',
+      },
+    },
+    { field: 'remark', header: 'Remark', sortable: false },
+  ];
+
+  globalFilterFields = ['employeeName', 'employeeCode', 'attendanceStatus'];
+
+  ngOnInit() {
+    this.http.get<AttendanceRecord>('SampleJson/AttendanceStatus.json').subscribe({
+      next: (res) => {
+        const transformed = (res.data ?? []).map((row) => ({
+          ...row,
+          employeeDisplay: `${row.employeeName} (${row.employeeCode})`,
+          attendanceDisplayDate: new Date(row.attendanceDate),
+        }));
+        this.attendanceData.set(transformed);
+      },
+      error: (err) => console.error(err),
+    });
+  }
 }
