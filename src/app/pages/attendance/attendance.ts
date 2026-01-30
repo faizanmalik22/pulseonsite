@@ -38,7 +38,8 @@ export class Attendance implements OnInit {
         PRESENT: 'img/right.svg',
         ABSENT: 'img/cross.svg',
         LEAVE: 'img/circle-l.svg',
-        WFH: 'img/circle-h.svg',
+        HOLIDAY: 'img/circle-h.svg',
+        WFH: 'img/right.svg',
       },
     },
     {
