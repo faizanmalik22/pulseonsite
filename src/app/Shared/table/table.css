@@ -1,0 +1,150 @@
+.rows-selector-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #333;
+}
+
+.rows-selector-container label {
+  font-weight: 500;
+}
+
+.rows-dropdown {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #fff;
+  color: #333;
+  min-width: 60px;
+}
+
+.rows-dropdown:hover {
+  border-color: #999;
+  background-color: #f9f9f9;
+}
+
+.rows-dropdown:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Table Styling */
+::ng-deep .p-datatable {
+  margin-bottom: 0;
+}
+
+::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  background-color: #1e5a96;
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid #1e5a96;
+  font-size: 14px;
+}
+
+::ng-deep .p-datatable .p-datatable-tbody > tr {
+  border-bottom: 1px solid #ddd;
+}
+
+::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+  padding: 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+::ng-deep .p-datatable .p-datatable-tbody > tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+::ng-deep .p-datatable .p-datatable-tbody > tr:nth-child(even) {
+  background-color: #fff;
+}
+
+::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+  background-color: #f0f0f0;
+}
+
+/* Hide default PrimeNG paginator */
+::ng-deep .p-paginator {
+  display: none !important;
+}
+
+/* Custom Paginator Styles */
+.custom-paginator {
+  display: flex;
+  align-items: right;
+  justify-content: right;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.paginator-button {
+  min-width: 90px;
+  padding: 10px 16px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.paginator-button:hover:not(:disabled) {
+  background-color: #1e5a96;
+  color: #fff;
+  border-color: #1e5a96;
+}
+
+.paginator-button:disabled {
+  background-color: #f5f5f5;
+  border-color: #ddd;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.page-numbers {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.page-number {
+  min-width: 40px;
+  padding: 10px 12px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.page-number:hover {
+  background-color: #e9e9e9;
+  border-color: #999;
+}
+
+.page-number.active {
+  background-color: #1e5a96;
+  color: #fff;
+  border-color: #1e5a96;
+  font-weight: 600;
+}
+
