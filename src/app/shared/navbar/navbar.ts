@@ -1,19 +1,19 @@
 import { Component, signal } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
 import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [ButtonModule],
+  imports: [],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css'
 })
 export class Navbar {
 
-  activeRoute = signal<string>('');
+  activeRoute = signal<string>('');  //This signal always knows which page the user is on
 
+  //Centralized config for navbar tabs
   navItems = [
     { label: 'Home', route: '/', icon: '/img/home.svg' },
     { label: 'Your Team', route: '/team', icon: '/img/profile.svg' },
@@ -23,6 +23,7 @@ export class Navbar {
     { label: 'SPOM Nomination', route: '/spom', icon: '/img/star.svg' }
   ];
 
+  //Listens to router navigation events -> Filters only NavigationEnd -> Extracts the current URL -> Updates the activeRoute signal
   constructor(private router: Router) {
     this.router.events
       .pipe(filter(e => e instanceof NavigationEnd))
@@ -31,10 +32,12 @@ export class Navbar {
       });
   }
 
+  //To navigate to the selected route
   navigate(route: string) {
     this.router.navigateByUrl(route);
   }
 
+  //To check the current active route (used in the template to apply active styles)
   isActive(route: string) {
     return this.activeRoute() === route;
   }

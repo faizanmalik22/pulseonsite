@@ -4,18 +4,14 @@
 
         <button
             type="button"
-            class="flex-1 whitespace-nowrap flex items-center justify-center px-6 py-3 rounded-t-lg font-medium transition-all border hover:bg-gray-100 hover:cursor-pointer"
-            [class.bg-gray-200]="isActive(item.route)"
+            class="flex-1 whitespace-nowrap flex items-center justify-center px-10 py-3 rounded-t-lg font-medium transition-all border hover:bg-gray-100 hover:cursor-pointer"
+            [class.bg-gray-200]="isActive(item.route)"  
             [class.border-gray-300]="isActive(item.route)"
             [class.border-gray-200]="!isActive(item.route)"
             (click)="navigate(item.route)"
         >
-            <img
-                [src]="item.icon"
-                alt="img"
-                class="w-5 h-5 mr-1"
-            />
-            <span>{{ item.label }}</span>
+            <img [src]="item.icon" class="w-5 h-5 mr-1" alt="img" />
+            <span class="text-blue-800">{{ item.label }}</span>
         </button>
 
     }
