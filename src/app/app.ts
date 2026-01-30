@@ -6,7 +6,7 @@ import { Card } from '../Shared/card/Card';
   selector: 'app-root',
   imports: [RouterOutlet, Card],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('pulseonsite');
