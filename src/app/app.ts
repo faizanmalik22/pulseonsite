@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Card } from '../Shared/card/Card';
+import { Card } from './shared/card/Card';
 
 @Component({
   selector: 'app-root',
