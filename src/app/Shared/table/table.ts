@@ -9,6 +9,8 @@ export interface TableColumn {
   sortable?: boolean;
   type?: 'text' | 'date' | 'boolean' | 'image';
   imageMap?: Record<string, string>;
+  dateFormat?: string;
+  showDay?: boolean;
 }
 
 @Component({
@@ -29,7 +31,8 @@ export class TableComponent {
 
   /** Signals from parent */
   @Input({ required: true }) data!: Signal<any[]>;
-  @Input() rows!: Signal<number>;
+  @Input() rows?: Signal<number>;
+  @Input() paginator = true;
 
   /** Normal inputs */
   @Input() columns: TableColumn[] = [];
@@ -40,7 +43,9 @@ export class TableComponent {
   currentPage = signal<number>(0);
 
   ngOnInit() {
-    this.currentRows.set(this.rows());
+    if (this.paginator && this.rows) {
+      this.currentRows.set(this.rows());
+    }
   }
 
   onRowsChange(event: any) {

@@ -11,7 +11,7 @@ interface AttendanceRecord {
 
 @Component({
   selector: 'app-attendance',
-  imports: [CommonModule, TableComponent, Card],
+  imports: [CommonModule, TableComponent],
   templateUrl: './attendance.html',
   styleUrl: './attendance.css',
 })
@@ -30,6 +30,8 @@ export class Attendance implements OnInit {
       field: 'attendanceDisplayDate',
       header: 'Attendance Date & Day',
       type: 'date',
+      dateFormat: 'dd-MM-yyyy',
+      showDay: true,
     },
     {
       field: 'attendanceStatus',
