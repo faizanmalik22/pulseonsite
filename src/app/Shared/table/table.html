@@ -18,7 +18,7 @@
 
 <p-table
   #table
-  [pt] ="ptTable"
+  [pt]="ptTable"
   [value]="data()"
   showGridlines
   [tableStyle]="{ 'min-width': '50rem' }"
@@ -28,7 +28,8 @@
   [globalFilterFields]="globalFilterFields"
   sortMode="multiple"
   paginatorPosition="bottom"
-  showGridlines [tableStyle]="{ 'min-width': '50rem' }"
+  showGridlines
+  [tableStyle]="{ 'min-width': '50rem' }"
 >
   <!-- Header -->
   <ng-template pTemplate="header">
@@ -52,6 +53,7 @@
           @switch (col.type) {
             @case ('image') {
               <img
+                title="image"
                 [src]="col.imageMap?.[row[col.field]]"
                 [alt]="row[col.field]"
                 width="18"
