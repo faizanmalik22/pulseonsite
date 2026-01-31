@@ -1,6 +1,22 @@
-.card{
-    border: 1px solid #c3bfbf;
-    padding: 16px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.card {
+  border: 1px solid #c3bfbf;
+  padding: 1px;
+  margin: 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  background-color: #f7f7f7;
+  padding: 5px 0px;
+}
+
+.card-content{
+    margin: 0 0 0 15px;
+}
+
+h3 {
+  margin: 0 0 0 15px;
+  font-style: italic;
+  color: #c20060;
 }
