@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { TableColumn, TableComponent } from '../../shared/table/table';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { Card } from '../../shared/card/Card';
 
 interface AttendanceRecord {
   totalRecords: number;
@@ -10,7 +11,7 @@ interface AttendanceRecord {
 
 @Component({
   selector: 'app-attendance',
-  imports: [CommonModule, TableComponent],
+  imports: [CommonModule, TableComponent, Card],
   templateUrl: './attendance.html',
   styleUrl: './attendance.css',
 })
@@ -23,16 +24,16 @@ export class Attendance implements OnInit {
   attendanceColumns: TableColumn[] = [
     {
       field: 'employeeDisplay',
-      header: 'Employee',
+      header: 'Employee Name',
     },
     {
       field: 'attendanceDisplayDate',
-      header: 'Attendance Date',
+      header: 'Attendance Date & Day',
       type: 'date',
     },
     {
       field: 'attendanceStatus',
-      header: 'Status',
+      header: 'Attendance',
       type: 'image',
       imageMap: {
         PRESENT: 'img/right.svg',
@@ -44,7 +45,7 @@ export class Attendance implements OnInit {
     },
     {
       field: 'workFromHome',
-      header: 'WFH',
+      header: 'Work From Home',
       type: 'image',
       imageMap: {
         true: 'img/circle-h.svg',
