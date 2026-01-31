@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { TableColumn, TableComponent } from '../../shared/table/table';
 import { CommonModule } from '@angular/common';
+import { Card } from '../../shared/card/Card';
 
 interface SpomResponse {
   nominations: any[];
@@ -9,7 +10,7 @@ interface SpomResponse {
 
 @Component({
   selector: 'app-spom',
-  imports: [CommonModule, TableComponent],
+  imports: [CommonModule, TableComponent, Card],
   templateUrl: './spom.html',
   styleUrl: './spom.css',
 })

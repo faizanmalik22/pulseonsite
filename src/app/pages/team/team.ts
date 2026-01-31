@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { TableColumn, TableComponent } from '../../shared/table/table';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { Card } from '../../shared/card/Card';
 
 interface TeamRecord {
   data: any[];
@@ -9,7 +10,7 @@ interface TeamRecord {
 
 @Component({
   selector: 'app-team',
-  imports: [CommonModule, TableComponent],
+  imports: [CommonModule, TableComponent, Card],
   templateUrl: './team.html',
   styleUrl: './team.css',
 })

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { TableColumn, TableComponent } from '../../shared/table/table';
 import { CommonModule } from '@angular/common';
+import { Card } from '../../shared/card/Card';
 
 interface LeaveApplicationsRecord {
   totalRecords: number;
@@ -10,7 +11,7 @@ interface LeaveApplicationsRecord {
 
 @Component({
   selector: 'app-leave-applications',
-  imports: [CommonModule, TableComponent],
+  imports: [CommonModule, TableComponent, Card],
   templateUrl: './leave-applications.html',
   styleUrl: './leave-applications.css',
 })

@@ -1,7 +1,9 @@
-<app-table
-  [data]="attendanceData"
-  [rows]="rows"
-  [columns]="attendanceColumns"
-  [globalFilterFields]="globalFilterFields"
->
-</app-table>
+<app-card [title]="`Employee's Attendance Status`">
+  <app-table
+    [data]="attendanceData"
+    [rows]="rows"
+    [columns]="attendanceColumns"
+    [globalFilterFields]="globalFilterFields"
+  >
+  </app-table>
+</app-card>

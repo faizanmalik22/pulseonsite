@@ -1,7 +1,9 @@
-<app-table
-  [data]="leaveData"
-  [rows]="rows"
-  [columns]="leaveColumns"
-  [globalFilterFields]="globalFilterFields"
->
-</app-table>
+<app-card [title]="'Employee Leave Status'">
+  <app-table
+    [data]="leaveData"
+    [rows]="rows"
+    [columns]="leaveColumns"
+    [globalFilterFields]="globalFilterFields"
+  >
+  </app-table>
+</app-card>

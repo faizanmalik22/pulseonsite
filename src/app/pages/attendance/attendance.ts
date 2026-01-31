@@ -11,7 +11,7 @@ interface AttendanceRecord {
 
 @Component({
   selector: 'app-attendance',
-  imports: [CommonModule, TableComponent],
+  imports: [CommonModule, TableComponent, Card],
   templateUrl: './attendance.html',
   styleUrl: './attendance.css',
 })
