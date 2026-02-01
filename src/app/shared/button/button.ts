@@ -14,39 +14,25 @@ export class Button {
   }
 
   // severity input
-  @Input() set type(value: ButtonSeverity) {
+  @Input() set color(value: ButtonSeverity) {
     this.severity.set(value);
   }
 
-  @Input() set size(value: ButtonSize) {
-    this.buttonSize.set(value);
-  }
   // signals
   label = signal('Your Text Here');
   severity = signal<ButtonSeverity>('primary');
-  buttonSize = signal<ButtonSize>('xs');
-  
-  sizeClass() {
-    return {
-      xs: 'p-button-xs',
-      small: 'p-button-sm',
-      normal: '',
-      large: 'p-button-lg'
-    }[this.buttonSize()];
-  }
 }
 
 
 /** PrimeNG-safe severity type */
 export type ButtonSeverity =
-  | 'primary'
-  | 'secondary'
-  | 'success'
-  | 'info'
-  | 'danger'
-  | 'help';
+  | 'primary'   //dull green
+  | 'secondary' //lightest grey
+  | 'success'   //bright green
+  | 'info'      //blue
+  | 'warn'      //orange
+  | 'danger'    //red
+  | 'help';     //purple
   
-  export type ButtonSize = 'xs' | 'small' | 'normal' | 'large';
-
   //use this line to customise button
-  //<app-button text="Save" type="success" size="xs"></app-button>
+  //<app-button (click)="your-function-name()" text="Save" color="success"></app-button>
