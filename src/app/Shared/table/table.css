@@ -77,6 +77,21 @@
   border-color: #eceef0; /* your color */
 }
 
+/* Do NOT touch th display */
+::ng-deep .p-datatable th .th-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Push icon to right */
+::ng-deep .p-datatable th .sort-icon {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+
+
 
 
 /* Hide default PrimeNG paginator */
