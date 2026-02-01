@@ -19,10 +19,9 @@ export class Button {
   }
 
   // signals
-  label = signal('Your Text Here');
+  label = signal('Default Button');
   severity = signal<ButtonSeverity>('primary');
 }
-
 
 /** PrimeNG-safe severity type */
 export type ButtonSeverity =
@@ -35,4 +34,4 @@ export type ButtonSeverity =
   | 'help';     //purple
   
   //use this line to customise button
-  //<app-button (click)="your-function-name()" text="Save" color="success"></app-button>
+  //<app-button (click)="your-function-name()" text="Your-text-here" color="success"></app-button>
