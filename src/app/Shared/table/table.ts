@@ -7,7 +7,10 @@ export interface TableColumn {
   field: string;
   header: string;
   sortable?: boolean;
-  type?: 'text' | 'date' | 'boolean';
+  type?: 'text' | 'date' | 'boolean' | 'image';
+  imageMap?: Record<string, string>;
+  dateFormat?: string;
+  showDay?: boolean;
 }
 
 @Component({
@@ -19,16 +22,17 @@ export interface TableColumn {
 })
 export class TableComponent {
   ptTable = {
-      thead : {class : 'my-header'},
-      bodyRow : {class : 'my-row'},
-      bodyCell: { class: 'my-cell' }
+    thead: { class: 'my-header' },
+    bodyRow: { class: 'my-row' },
+    bodyCell: { class: 'my-cell' },
   };
-  
+
   @ViewChild('table') table!: Table;
 
   /** Signals from parent */
   @Input({ required: true }) data!: Signal<any[]>;
-  @Input() rows!: Signal<number>;
+  @Input() rows?: Signal<number>;
+  @Input() paginator = true;
 
   /** Normal inputs */
   @Input() columns: TableColumn[] = [];
@@ -38,8 +42,8 @@ export class TableComponent {
   currentRows = signal<number>(5);
   currentPage = signal<number>(0);
 
-  constructor() {
-    if (this.rows) {
+  ngOnInit() {
+    if (this.paginator && this.rows) {
       this.currentRows.set(this.rows());
     }
   }
