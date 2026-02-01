@@ -1,0 +1,110 @@
+<!-- Rows Selector Above Table -->
+<div class="rows-selector-container" *ngIf="paginator">
+  <label for="rows-select">Show</label>
+  <select
+    id="rows-select"
+    [ngModel]="currentRows()"
+    (change)="onRowsChange($event)"
+    class="rows-dropdown"
+  >
+    @for (option of rowsPerPageOptions; track option) {
+      <option [value]="option">
+        {{ option }}
+      </option>
+    }
+  </select>
+  <span>entries</span>
+</div>
+
+<p-table
+  #table
+  [pt]="ptTable"
+  [value]="data()"
+  showGridlines
+  [tableStyle]="{ 'min-width': '50rem' }"
+  [rows]="currentRows()"
+  [paginator]="paginator"
+  [rowsPerPageOptions]="rowsPerPageOptions"
+  [globalFilterFields]="globalFilterFields"
+  sortMode="multiple"
+  paginatorPosition="bottom"
+  showGridlines
+  [tableStyle]="{ 'min-width': '50rem' }"
+>
+  <!-- Header -->
+  <ng-template pTemplate="header">
+    <tr>
+      @for (col of columns; track col.field) {
+        <th [pSortableColumn]="col.sortable === false ? undefined : col.field">
+          {{ col.header }}
+          @if (col.sortable !== false) {
+            <p-sortIcon [field]="col.field"> </p-sortIcon>
+          }
+        </th>
+      }
+    </tr>
+  </ng-template>
+
+  <!-- Body -->
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      @for (col of columns; track col.field) {
+        <td>
+          @switch (col.type) {
+            @case ('image') {
+              <img
+                title="image"
+                [src]="col.imageMap?.[row[col.field]]"
+                [alt]="row[col.field]"
+                width="18"
+                height="18"
+              />
+            }
+
+            @case ('boolean') {
+              <span>
+                {{ row[col.field] ? 'Yes' : 'No' }}
+              </span>
+            }
+
+            @case ('date') {
+              <span>
+                {{ row[col.field] | date: col.dateFormat ?? 'dd-MM-yyyy' }}
+                @if (col.showDay) {
+                  - {{ row[col.field] | date: 'EEEE' }}
+                }
+              </span>
+            }
+
+            @default {
+              <span>
+                {{ row[col.field] }}
+              </span>
+            }
+          }
+        </td>
+      }
+    </tr>
+  </ng-template>
+</p-table>
+
+<!-- Custom Paginator Below Table -->
+<div class="custom-paginator" *ngIf="paginator && data().length > 0">
+  <button class="paginator-button" [disabled]="!canGoPrevious()" (click)="handlePrevious()">
+    Previous
+  </button>
+
+  <div class="page-numbers">
+    @for (page of getAllPages(); track page) {
+      <button
+        class="page-number"
+        [class.active]="getCurrentPageNumber() === page"
+        (click)="goToPageNumber(page)"
+      >
+        {{ page }}
+      </button>
+    }
+  </div>
+
+  <button class="paginator-button" [disabled]="!canGoNext()" (click)="handleNext()">Next</button>
+</div>

@@ -1,1 +1,9 @@
-<p>team works!</p>
+<app-card [title]="'Employee Profile Status'">
+  <app-table
+    [data]="teamData"
+    [rows]="rows"
+    [columns]="teamColumns"
+    [globalFilterFields]="globalFilterFields"
+  >
+  </app-table>
+</app-card>
