@@ -1,20 +1,22 @@
 <!-- Rows Selector Above Table -->
-<div class="rows-selector-container" *ngIf="paginator">
-  <label for="rows-select">Show</label>
-  <select
-    id="rows-select"
-    [ngModel]="currentRows()"
-    (change)="onRowsChange($event)"
-    class="rows-dropdown"
-  >
-    @for (option of rowsPerPageOptions; track option) {
-      <option [value]="option">
-        {{ option }}
-      </option>
-    }
-  </select>
-  <span>entries</span>
-</div>
+@if (paginator) {
+  <div class="rows-selector-container" >
+    <label for="rows-select">Show</label>
+    <select
+      id="rows-select"
+      [ngModel]="currentRows()"
+      (change)="onRowsChange($event)"
+      class="rows-dropdown"
+    >
+      @for (option of rowsPerPageOptions; track option) {
+        <option [value]="option">
+          {{ option }}
+        </option>
+      }
+    </select>
+    <span>entries</span>
+  </div>
+}
 
 <p-table
   #table
@@ -38,7 +40,7 @@
         <th [pSortableColumn]="col.sortable === false ? undefined : col.field">
           {{ col.header }}
           @if (col.sortable !== false) {
-            <p-sortIcon [field]="col.field"> </p-sortIcon>
+            <i class="fas fa-sort sort-icon"></i>
           }
         </th>
       }
@@ -89,22 +91,24 @@
 </p-table>
 
 <!-- Custom Paginator Below Table -->
-<div class="custom-paginator" *ngIf="paginator && data().length > 0">
-  <button class="paginator-button" [disabled]="!canGoPrevious()" (click)="handlePrevious()">
-    Previous
-  </button>
+@if (paginator && data().length > 0) {
+  <div class="custom-paginator" >
+    <button class="paginator-button" [disabled]="!canGoPrevious()" (click)="handlePrevious()">
+      Previous
+    </button>
 
-  <div class="page-numbers">
-    @for (page of getAllPages(); track page) {
-      <button
-        class="page-number"
-        [class.active]="getCurrentPageNumber() === page"
-        (click)="goToPageNumber(page)"
-      >
-        {{ page }}
-      </button>
-    }
+    <div class="page-numbers">
+      @for (page of getAllPages(); track page) {
+        <button
+          class="page-number"
+          [class.active]="getCurrentPageNumber() === page"
+          (click)="goToPageNumber(page)"
+        >
+          {{ page }}
+        </button>
+      }
+    </div>
+
+    <button class="paginator-button" [disabled]="!canGoNext()" (click)="handleNext()">Next</button>
   </div>
-
-  <button class="paginator-button" [disabled]="!canGoNext()" (click)="handleNext()">Next</button>
-</div>
+}
