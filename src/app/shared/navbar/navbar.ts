@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs';
+import { filter, map } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -11,7 +12,8 @@ import { filter } from 'rxjs';
 })
 export class Navbar {
 
-  activeRoute = signal<string>('');  //This signal always knows which page the user is on
+  // Inject router using inject()
+  private router = inject(Router);
 
   //Centralized config for navbar tabs
   navItems = [
@@ -23,21 +25,21 @@ export class Navbar {
     { label: 'SPOM Nomination', route: '/spom', icon: '/img/star.svg' }
   ];
 
-  //Listens to router navigation events -> Filters only NavigationEnd -> Extracts the current URL -> Updates the activeRoute signal
-  constructor(private router: Router) {
-    this.router.events
-      .pipe(filter(e => e instanceof NavigationEnd))
-      .subscribe((e: NavigationEnd) => {
-        this.activeRoute.set(e.urlAfterRedirects);
-      });
-  }
+  // Signal that always holds the current route
+  activeRoute = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map(e => e.urlAfterRedirects)
+    ),
+    { initialValue: '' }
+  );
 
   //To navigate to the selected route
   navigate(route: string) {
     this.router.navigateByUrl(route);
   }
 
-  //To check the current active route (used in the template to apply active styles)
+  //To check the current active route (used for UI highlighting)
   isActive(route: string) {
     return this.activeRoute() === route;
   }
