@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { TableColumn, TableComponent } from '../../shared/table/table';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { Card } from '../../shared/card/Card';
+import { Card } from '../../shared/card/card';
 
 interface AttendanceRecord {
   totalRecords: number;
