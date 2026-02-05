@@ -1,0 +1,45 @@
+.holiday-title {
+  color: #ce185b;
+  margin: 0 0 8px 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.holiday-status-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 16px 0px 16px;
+  border: 1.5px solid #DEE2E6;
+  margin: 16px;
+}
+
+.vertical-divider {
+  width: 1.5px;
+  height: 80px;
+  background-color: #DEE2E6;
+  margin: 0 24px;
+}
+
+.status-text {
+  font-size: 16px;
+  font-weight: 600;
+  margin-right: 50px;
+}
+
+.text-green {
+  color: #51A745;
+}
+
+.text-yellow {
+  color: #DBBE06;
+}
+
+.text-red {
+  color: #c62828;
+}
+
+.status-icon img {
+  height: 60px;
+  padding: 0px 20px 0px 0px;
+}
