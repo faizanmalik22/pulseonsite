@@ -38,6 +38,8 @@ export class TableComponent {
   @Input() columns: TableColumn[] = [];
   @Input() rowsPerPageOptions = [5, 10, 20, 50];
   @Input() globalFilterFields: string[] = [];
+  @Input() emptyMessage: string = 'No data available';
+  @Input() showNumberOfRowsSelection: boolean = true;
 
   currentRows = signal<number>(5);
   currentPage = signal<number>(0);

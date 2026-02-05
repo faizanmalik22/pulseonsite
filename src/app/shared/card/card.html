@@ -1,8 +1,11 @@
 <div class="card">
-  <div class="card-header">
-    <h3>{{ title() }}</h3>
+  @if (title()) {
+    <div class="card-header">
+      <h3>{{ title() }}</h3>
+    </div>
+  }
+
+  <div class="card-content">
+    <ng-content></ng-content>
   </div>
-  <div class="card-content"><ng-content></ng-content></div>
-  <!-- If needed in future -->
-  <!-- <p>{{description()}}</p> -->
 </div>

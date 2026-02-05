@@ -9,8 +9,5 @@ import { CardModule } from 'primeng/card';
   styleUrl: './card.css'
 })
 export class Card {
-    title=input<string>();
-
-    // If needed in future
-    // description= input<string>();
+    title=input<string | null>(null);
 }

@@ -1,5 +1,5 @@
 <!-- Rows Selector Above Table -->
-@if (paginator) {
+@if (paginator && showNumberOfRowsSelection) {
   <div class="rows-selector-container" >
     <label for="rows-select">Show</label>
     <select
@@ -44,6 +44,16 @@
           }
         </th>
       }
+    </tr>
+  </ng-template>
+
+  <!-- Body -->
+  <!-- Empty State Template -->
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td [attr.colspan]="columns.length" class="empty-message-cell">
+        <p>{{ emptyMessage }}</p>
+      </td>
     </tr>
   </ng-template>
 
