@@ -48,6 +48,16 @@
   </ng-template>
 
   <!-- Body -->
+  <!-- Empty State Template -->
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td [attr.colspan]="columns.length" class="empty-message-cell">
+        <p>{{ emptyMessage }}</p>
+      </td>
+    </tr>
+  </ng-template>
+
+  <!-- Body -->
   <ng-template pTemplate="body" let-row>
     <tr>
       @for (col of columns; track col.field) {
