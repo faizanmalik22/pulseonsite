@@ -33,15 +33,25 @@ export class Holidays {
   ];
 
   ngOnInit() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     this.http.get<HolidaysResponse>('SampleJson/HolidayList.json').subscribe({
       next: (res) => {
-        const transformed = (res.holidays ?? []).map((h) => ({
-          ...h,
-          date: new Date(h.date),
-        }));
+        const transformed = (res.holidays ?? [])
+          .map((h) => ({
+            ...h,
+            date: new Date(h.date),
+          }))
+          .filter((h) => {
+            const holidayDate = new Date(h.date);
+            holidayDate.setHours(0, 0, 0, 0);
+            return holidayDate >= today;
+          });
+
         this.holidayData.set(transformed);
       },
-      error: (err) => console.error(err),
+      error: (err) => console.error('Holiday API error', err),
     });
   }
 }
