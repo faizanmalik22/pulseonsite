@@ -1,6 +1,6 @@
 <!-- Rows Selector Above Table -->
 @if (paginator) {
-  <div class="rows-selector-container" >
+  <div class="rows-selector-container">
     <label for="rows-select">Show</label>
     <select
       id="rows-select"
@@ -22,6 +22,8 @@
   #table
   [pt]="ptTable"
   [value]="data()"
+  [scrollable]="true"
+  scrollHeight="400px"
   showGridlines
   [tableStyle]="{ 'min-width': '50rem' }"
   [rows]="currentRows()"
@@ -92,7 +94,7 @@
 
 <!-- Custom Paginator Below Table -->
 @if (paginator && data().length > 0) {
-  <div class="custom-paginator" >
+  <div class="custom-paginator">
     <button class="paginator-button" [disabled]="!canGoPrevious()" (click)="handlePrevious()">
       Previous
     </button>
