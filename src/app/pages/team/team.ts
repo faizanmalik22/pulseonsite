@@ -11,7 +11,7 @@ interface TeamRecord {
 
 @Component({
   selector: 'app-team',
-  imports: [CommonModule, TableComponent, Card, Searchbar],
+  imports: [CommonModule, TableComponent, Card],
   templateUrl: './team.html',
   styleUrl: './team.css',
 })
@@ -73,7 +73,7 @@ export class Team {
     });
   }
 
-  //**************  searchbar usage js shownn below *****************
+//   **************  searchbar usage js shownn below *****************
 //   employee = signal<any>(null);
 //    employees = signal<any[]>([]);
 
@@ -85,6 +85,6 @@ export class Team {
 //         error: (err) => console.error(err),
 //       });
 //   }
-//**************  searchbar ends *****************
-//after review remove from files annd also from imports
+// **************  searchbar ends *****************
+// after review remove from files annd also from imports
 }

@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, signal, Signal } from '@angular/core';
+import { Component, Input, ViewChild, signal, Signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TableModule, Table } from 'primeng/table';
@@ -36,10 +36,10 @@ export class TableComponent {
 
   /** Normal inputs */
   @Input() columns: TableColumn[] = [];
-  @Input() rowsPerPageOptions = [5, 10, 20, 50];
+  @Input() rowsPerPageOptions = [2, 5, 10, 20, 50];
   @Input() globalFilterFields: string[] = [];
   @Input() emptyMessage: string = 'No data available';
-  @Input() showNumberOfRowsSelection: boolean = true;
+  @Input() showNumberOfRowsSelection = true;
 
   currentRows = signal<number>(5);
   currentPage = signal<number>(0);
@@ -50,26 +50,15 @@ export class TableComponent {
     }
   }
 
-  onRowsChange(event: any) {
-    const newValue = parseInt(event.target.value, 10);
-    this.currentRows.set(newValue);
+  onRowsChange(event: Event) {
+    const value = +(event.target as HTMLSelectElement).value;
+    this.currentRows.set(value);
     this.currentPage.set(0);
-    if (this.table) {
-      this.table.first = 0;
-    }
+    this.table.first = 0;
   }
 
   getTotalPages(): number {
-    const total = this.data()?.length ?? 0;
-    return Math.ceil(total / this.currentRows());
-  }
-
-  getAllPages(): number[] {
-    const pages: number[] = [];
-    for (let i = 1; i <= this.getTotalPages(); i++) {
-      pages.push(i);
-    }
-    return pages;
+    return Math.ceil((this.data()?.length ?? 0) / this.currentRows());
   }
 
   getCurrentPageNumber(): number {
@@ -85,32 +74,62 @@ export class TableComponent {
   }
 
   handlePrevious() {
-    if (this.canGoPrevious()) {
-      this.currentPage.set(this.currentPage() - 1);
-      if (this.table) {
-        this.table.first = this.currentPage() * this.currentRows();
-      }
-    }
+    if (!this.canGoPrevious()) return;
+    this.currentPage.update(p => p - 1);
+    this.table.first = this.currentPage() * this.currentRows();
   }
 
   handleNext() {
-    if (this.canGoNext()) {
-      this.currentPage.set(this.currentPage() + 1);
-      if (this.table) {
-        this.table.first = this.currentPage() * this.currentRows();
-      }
-    }
+    if (!this.canGoNext()) return;
+    this.currentPage.update(p => p + 1);
+    this.table.first = this.currentPage() * this.currentRows();
   }
 
-  goToPageNumber(pageNumber: number) {
-    this.currentPage.set(pageNumber - 1);
-    if (this.table) {
-      this.table.first = (pageNumber - 1) * this.currentRows();
-    }
+  goToPageNumber(page: number) {
+    this.currentPage.set(page - 1);
+    this.table.first = (page - 1) * this.currentRows();
   }
 
   filterGlobal(event: Event) {
     const value = (event.target as HTMLInputElement).value;
     this.table.filterGlobal(value, 'contains');
   }
+
+  /** ✅ SMART PAGINATOR (6 NUMBER BUTTONS ALWAYS) */
+  paginatedPages = computed<(number | string)[]>(() => {
+    const totalPages = this.getTotalPages();
+    const current = this.getCurrentPageNumber();
+
+    if (totalPages <= 6) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+
+    const pages: (number | string)[] = [];
+
+    pages.push(1); // first page always
+
+    let start = Math.max(2, current - 2);
+    let end = start + 3;
+
+    if (end >= totalPages) {
+      end = totalPages - 1;
+      start = end - 3;
+    }
+
+    if (start > 2) {
+      pages.push('...');
+    }
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    if (end < totalPages - 1) {
+      pages.push('...');
+    }
+
+    pages.push(totalPages); // last page always
+
+    return pages;
+  });
 }
