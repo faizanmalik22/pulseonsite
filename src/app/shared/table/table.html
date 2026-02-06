@@ -1,17 +1,13 @@
-<!-- Rows Selector Above Table -->
 @if (paginator && showNumberOfRowsSelection) {
-  <div class="rows-selector-container" >
-    <label for="rows-select">Show</label>
+  <div class="rows-selector-container">
+    <label>Show</label>
     <select
-      id="rows-select"
+      class="rows-dropdown"
       [ngModel]="currentRows()"
       (change)="onRowsChange($event)"
-      class="rows-dropdown"
     >
       @for (option of rowsPerPageOptions; track option) {
-        <option [value]="option">
-          {{ option }}
-        </option>
+        <option [value]="option">{{ option }}</option>
       }
     </select>
     <span>entries</span>
@@ -22,76 +18,48 @@
   #table
   [pt]="ptTable"
   [value]="data()"
-  showGridlines
-  [tableStyle]="{ 'min-width': '50rem' }"
   [rows]="currentRows()"
   [paginator]="paginator"
-  [rowsPerPageOptions]="rowsPerPageOptions"
   [globalFilterFields]="globalFilterFields"
   sortMode="multiple"
-  paginatorPosition="bottom"
   showGridlines
   [tableStyle]="{ 'min-width': '50rem' }"
 >
-  <!-- Header -->
   <ng-template pTemplate="header">
     <tr>
       @for (col of columns; track col.field) {
         <th [pSortableColumn]="col.sortable === false ? undefined : col.field">
           {{ col.header }}
-          @if (col.sortable !== false) {
-            <i class="fas fa-sort sort-icon"></i>
-          }
         </th>
       }
     </tr>
   </ng-template>
 
-  <!-- Body -->
-  <!-- Empty State Template -->
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td [attr.colspan]="columns.length" class="empty-message-cell">
-        <p>{{ emptyMessage }}</p>
-      </td>
+      <td [attr.colspan]="columns.length">{{ emptyMessage }}</td>
     </tr>
   </ng-template>
 
-  <!-- Body -->
   <ng-template pTemplate="body" let-row>
     <tr>
       @for (col of columns; track col.field) {
         <td>
           @switch (col.type) {
             @case ('image') {
-              <img
-                title="image"
-                [src]="col.imageMap?.[row[col.field]]"
-                [alt]="row[col.field]"
-                width="18"
-                height="18"
-              />
+              <img [src]="col.imageMap?.[row[col.field]]" width="18" />
             }
-
             @case ('boolean') {
-              <span>
-                {{ row[col.field] ? 'Yes' : 'No' }}
-              </span>
+              {{ row[col.field] ? 'Yes' : 'No' }}
             }
-
             @case ('date') {
-              <span>
-                {{ row[col.field] | date: col.dateFormat ?? 'dd-MM-yyyy' }}
-                @if (col.showDay) {
-                  - {{ row[col.field] | date: 'EEEE' }}
-                }
-              </span>
+              {{ row[col.field] | date: col.dateFormat ?? 'dd-MM-yyyy' }}
+              @if (col.showDay) {
+                - {{ row[col.field] | date:'EEEE' }}
+              }
             }
-
             @default {
-              <span>
-                {{ row[col.field] }}
-              </span>
+              {{ row[col.field] }}
             }
           }
         </td>
@@ -100,25 +68,26 @@
   </ng-template>
 </p-table>
 
-<!-- Custom Paginator Below Table -->
 @if (paginator && data().length > 0) {
-  <div class="custom-paginator" >
-    <button class="paginator-button" [disabled]="!canGoPrevious()" (click)="handlePrevious()">
-      Previous
-    </button>
+  <div class="custom-paginator">
+    <button class="paginator-button" (click)="handlePrevious()" [disabled]="!canGoPrevious()">Previous</button>
 
     <div class="page-numbers">
-      @for (page of getAllPages(); track page) {
-        <button
-          class="page-number"
-          [class.active]="getCurrentPageNumber() === page"
-          (click)="goToPageNumber(page)"
-        >
-          {{ page }}
-        </button>
+      @for (page of paginatedPages(); track page) {
+        @if (page === '...') {
+          <span class="ellipsis">...</span>
+        } @else {
+          <button
+            class="page-number"
+            [class.active]="getCurrentPageNumber() === page"
+            (click)="goToPageNumber($any(page))"
+          >
+            {{ page }}
+          </button>
+        }
       }
     </div>
 
-    <button class="paginator-button" [disabled]="!canGoNext()" (click)="handleNext()">Next</button>
+    <button class="paginator-button" (click)="handleNext()" [disabled]="!canGoNext()">Next</button>
   </div>
 }
