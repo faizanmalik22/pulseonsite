@@ -95,7 +95,6 @@ export class TableComponent {
     this.table.filterGlobal(value, 'contains');
   }
 
-  /** ✅ SMART PAGINATOR (6 NUMBER BUTTONS ALWAYS) */
   paginatedPages = computed<(number | string)[]>(() => {
     const totalPages = this.getTotalPages();
     const current = this.getCurrentPageNumber();
