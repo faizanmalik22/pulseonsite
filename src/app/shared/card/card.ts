@@ -10,4 +10,5 @@ import { CardModule } from 'primeng/card';
 })
 export class Card {
     title=input<string | null>(null);
+    top=input<boolean>(false);
 }

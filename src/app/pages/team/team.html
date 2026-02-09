@@ -1,17 +1,17 @@
 <!-- searchbar usage shownn below -->
 
- <!-- <app-searchbar
-        [options]="employees()"
-        optionLabel="employeeName"
-        optionValue="employeeCode"
-        placeholder="Select Employee"
-        [value]="employee()"
-        (valueChange)="employee.set($event)"
-      /> -->
+<!-- <app-searchbar
+  [options]="employees()"
+  optionLabel="employeeName"
+  optionValue="employeeCode"
+  placeholder="Select Employee"
+  [value]="employee()"
+  (valueChange)="employee.set($event)"
+/> -->
 
 <!-- searchbar usage ends here -->
- 
-<app-card [title]="'Employee Profile Status'">
+
+<app-card [title]="'Employee Profile Status'" , [top]="true">
   <app-table
     [data]="teamData"
     [rows]="rows"
