@@ -1,9 +1,7 @@
 .card {
-  border: 1px solid #C3BFBF;
+  border: 1px solid #ececec;
   padding: 1px;
   margin: 10px;
-  border-radius: 4px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .card-header {
@@ -11,11 +9,11 @@
   margin-bottom: 5px;
 }
 
-.card-content{
-    margin: 15px;
+.card-content {
+  margin: 15px;
 }
 
 h3 {
   margin: 0 0 0 15px;
-  color: #C2185B;
+  color: #c2185b;
 }
