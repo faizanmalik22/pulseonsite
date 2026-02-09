@@ -14,7 +14,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
       [optionLabel]="optionLabel"
       [optionValue]="optionValue"
       [placeholder]="placeholder"
-      [selectionLimit]="selectionLimit"
+      [selectionLimit]="multiple ? undefined : 1"
       [maxSelectedLabels]="0"
       class="w-full md:w-80">
 </p-multiselect>
@@ -25,8 +25,7 @@ export class Searchbar {
   @Input() optionLabel!: string;
   @Input() optionValue!: string;
   @Input() placeholder = 'Select';
-  @Input() selectionLimit = 1;
- 
+  @Input() multiple = false;
   @Input() value: any;
   @Output() valueChange = new EventEmitter<any>();
 }

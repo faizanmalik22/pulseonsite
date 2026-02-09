@@ -1,17 +1,65 @@
-<!-- searchbar usage shownn below -->
 
-<!-- <app-searchbar
-  [options]="employees()"
-  optionLabel="employeeName"
-  optionValue="employeeCode"
-  placeholder="Select Employee"
-  [value]="employee()"
-  (valueChange)="employee.set($event)"
-/> -->
 
-<!-- searchbar usage ends here -->
+<app-card title="Search Details">
 
-<app-card [title]="'Employee Profile Status'" , [top]="true">
+  <div class=" mt-3 items-end">
+    <div class="flex gap-2">
+      <!-- Employee Name -->
+    <div class="field">
+      <label class="dropdown-title block mb-1">Employee Name</label>
+      <app-searchbar
+        [options]="employees()"
+        optionLabel="employeeName"
+        optionValue="employeeCode"
+        placeholder="Select Employee"
+        [multiple]="true"
+        [value]="employee()"
+        (valueChange)="employee.set($event)"
+      />
+    </div>
+
+    <!-- Designation -->
+    <div class="field">
+      <label class="dropdown-title block mb-1">Designation</label>
+      <app-searchbar
+        [options]="designations()"
+        optionLabel="name"
+        optionValue="value"
+        placeholder="Select Designation"
+        [value]="designation()"
+        [multiple]="true"
+        (valueChange)="designation.set($event)"
+      />
+    </div>
+    </div>
+    
+
+    <!-- Actions -->
+    <div class="flex gap-3 mt-4">
+
+      <app-button
+        text="Search"
+        color="danger">
+      </app-button>
+
+      <app-button
+        text="Excel Export"
+        color="success">
+      </app-button>
+
+      <app-button
+        text="Reset"
+        color="secondary">
+      </app-button>
+
+    </div>
+
+  </div>
+
+</app-card>
+
+ 
+<app-card [title]="'Employee Profile Status'">
   <app-table
     [data]="teamData"
     [rows]="rows"
