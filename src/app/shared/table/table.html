@@ -32,10 +32,12 @@
     <tr>
       @for (col of columns; track col.field) {
         <th [pSortableColumn]="col.sortable === false ? undefined : col.field">
-          {{ col.header }}
-          @if (col.sortable !== false) {
-            <i class="fas fa-sort sort-icon"></i>
-          }
+          <span class="th-content">
+            <span class="th-title">{{ col.header }}</span>
+            @if (col.sortable !== false) {
+              <i class="fas fa-sort sort-icon"></i>
+            }
+          </span>
         </th>
       }
     </tr>
