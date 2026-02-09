@@ -1,4 +1,78 @@
-<app-card [title]="'Earlier Nominations'">
-  <app-table [data]="spomData" [rows]="rows" [columns]="spomColumns" [paginator]="true" [showNumberOfRowsSelection]="false">
+<app-card title="Nominate - Star Performer">
+  <div class="form-grid">
+    <!-- dropdowns -->
+    <div class ="flex gap-3 mt-2" >
+      
+      <!-- Employee -->
+      <div class="field">
+      <label>Employee Name</label>
+      <app-searchbar
+        [options]="employees()"
+        optionLabel="employeeName"
+        optionValue="employeeCode"
+        placeholder="Select Employee"
+        [value]="employee()"
+        (valueChange)="employee.set($event)"
+      />
+    </div>
+
+    <!-- Month -->
+    <div class="field">
+      <label>Month</label>
+      <app-searchbar
+        [options]="months()"
+        optionLabel="name"
+        optionValue="value"
+        placeholder="Select Month"
+        [value]="month()"
+        (valueChange)="month.set($event)"
+      />
+    </div>
+
+    <!-- Year -->
+    <div class="field">
+      <label>Year</label>
+      <app-searchbar
+        [options]="years()"
+        optionLabel="name"
+        optionValue="value"
+        placeholder="Select Year"
+        [value]="year()"
+        (valueChange)="year.set($event)"
+      />
+    </div>
+    </div>
+
+    <!-- Opening Citation -->
+    <div class="field full-width">
+      <label>Opening Citation</label>
+      <textarea
+        class="border-gray-200 border-2 p-2 mr-12 resize-none"
+        rows="4"
+        placeholder="Write opening citation..."
+        [value]="citation()"
+        (input)="citation.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    <!-- Action -->
+    <div class="actions">
+      <app-button
+        text="Nominate"
+        color="danger"
+        (click)="nominate()"
+      ></app-button>
+    </div>
+
+  </div>
+</app-card>
+
+<app-card title="Earlier Nominations">
+  <app-table
+    [data]="spomData"
+    [rows]="rows"
+    [columns]="spomColumns"
+    [paginator]="true"
+  >
   </app-table>
 </app-card>

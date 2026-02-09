@@ -1,0 +1,24 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.full-width {
+  grid-column: span 3;
+}
+
+.actions {
+  grid-column: span 3;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+
+}
