@@ -1,5 +1,5 @@
 .card {
-  border: 1px solid #c3bfbf;
+  border: 1px solid #C3BFBF;
   padding: 1px;
   margin: 10px;
   border-radius: 4px;
@@ -7,16 +7,15 @@
 }
 
 .card-header {
-  background-color: #f7f7f7;
   padding: 5px 0px;
+  margin-bottom: 5px;
 }
 
 .card-content{
-    margin: 0 0 0 15px;
+    margin: 15px;
 }
 
 h3 {
   margin: 0 0 0 15px;
-  font-style: italic;
-  color: #c20060;
+  color: #C2185B;
 }

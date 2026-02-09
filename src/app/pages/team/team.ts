@@ -3,6 +3,7 @@ import { TableColumn, TableComponent } from '../../shared/table/table';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Card } from '../../shared/card/card';
+import { Searchbar } from '../../shared/searchbar/searchbar';
 
 interface TeamRecord {
   data: any[];
@@ -71,4 +72,19 @@ export class Team {
       error: (err) => console.error(err),
     });
   }
+
+//   **************  searchbar usage js shownn below *****************
+//   employee = signal<any>(null);
+//    employees = signal<any[]>([]);
+
+//   ngOnInit() {
+//     this.http
+//       .get<ApiResponse<any>>('SampleJson/EmployeeProfile.json')
+//       .subscribe({
+//         next: (res) => this.employees.set(res.data ?? []),
+//         error: (err) => console.error(err),
+//       });
+//   }
+// **************  searchbar ends *****************
+// after review remove from files annd also from imports
 }

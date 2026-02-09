@@ -1,1 +1,17 @@
-<p>holiday-status works!</p>
+<div>
+    <h3 class="holiday-title">Holiday Status</h3>
+
+    <div class="holiday-status-container">
+        <div class="status-text" [class]="uiConfig().colorClass">
+            {{ uiConfig().text }}
+        </div>
+
+        <div class="vertical-divider"></div>
+
+        <div class="status-icon">
+            <img [src]="uiConfig().icon" alt="Holiday status" />
+        </div>
+    </div>
+</div>
+
+

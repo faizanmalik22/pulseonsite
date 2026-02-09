@@ -23,7 +23,7 @@ describe('TableComponent (Jasmine + Karma)', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TableComponent], // standalone component
+      imports: [TableComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TableComponent);
