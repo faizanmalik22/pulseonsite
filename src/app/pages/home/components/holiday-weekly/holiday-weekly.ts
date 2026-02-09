@@ -1,20 +1,22 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, OnInit } from '@angular/core';
 import { Holiday } from '../../../../../Model/Holiday';
 import HolidayList from '../../../../../../public/SampleJson/HolidayList.json';
 import { TableColumn, TableComponent } from '../../../../shared/table/table';
 
-
 @Component({
   selector: 'app-holiday-weekly',
+  standalone: true,
   imports: [TableComponent],
   templateUrl: './holiday-weekly.html',
   styleUrl: './holiday-weekly.css',
 })
-export class HolidayWeekly {
+export class HolidayWeekly implements OnInit {
 
-  weeklyHolidays = signal<Holiday[]>([]);  // Signal to hold weekly holidays
 
-    columns: TableColumn[] = [
+  weeklyHolidays = signal<Holiday[]>([]);
+
+
+  columns: TableColumn[] = [
     {
       field: 'date',
       header: 'Date',
@@ -29,26 +31,39 @@ export class HolidayWeekly {
     }
   ];
 
-  // Lifecycle hook to initialize data
   ngOnInit(): void {
-    this.weeklyHolidays.set(this.getThisWeekHolidays(HolidayList.holidays));
+    const result = this.getThisWeekHolidays(HolidayList.holidays);
+    this.weeklyHolidays.set(result);
   }
 
-  
-  private getThisWeekHolidays(holidays: Holiday[]): Holiday[] {
-    const today = new Date();  // For testing, set a fixed date (diwali date)
-    today.setHours(0, 0, 0, 0);  // Normalize to midnight
 
-    // Calculate the date 7 days from today
-    const weekEnd = new Date(today);
-    weekEnd.setDate(today.getDate() + 7);
+   // Returns holidays for the current calendar week (Monday → Sunday)
 
-    // Filter holidays that fall within this week
+  getThisWeekHolidays(holidays: Holiday[]): Holiday[] {
+
+    // 1. Take today's date and normalize time
+    const today = new Date();  
+    today.setHours(0, 0, 0, 0);
+    
+    // 2. Get day of week (0=Sun, 1=Mon, ..., 6=Sat)
+    const dayOfWeek = today.getDay();
+
+    // 3. Calculate Monday of current week
+    const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    const weekStart = new Date(today);
+    weekStart.setDate(today.getDate() + diffToMonday);
+
+    // 4. Calculate Sunday of current week
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+
+    // 5. Filter holidays within Monday–Sunday
     return holidays.filter(h => {
-      const holidayDate = new Date(h.date);  // changing format string to date
-      return holidayDate >= today && holidayDate <= weekEnd;
+      const holidayDate = new Date(h.date);
+      holidayDate.setHours(0, 0, 0, 0);
+
+      return holidayDate >= weekStart && holidayDate <= weekEnd;
     });
   }
-
-
 }
+
