@@ -45,8 +45,7 @@ describe('TableComponent (Jasmine + Karma)', () => {
   });
 
   it('should update rows when dropdown value changes', () => {
-    component.onRowsChange({ target: { value: '10' } });
-
+    component.onRowsChange({ target: { value: '10' } } as unknown as Event);
     expect(component.currentRows()).toBe(10);
     expect(component.currentPage()).toBe(0);
   });
