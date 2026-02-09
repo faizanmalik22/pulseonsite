@@ -36,7 +36,6 @@
 /* Table Styling */
 ::ng-deep .p-datatable {
   margin-bottom: 0;
-  
 }
 
 ::ng-deep .p-datatable .p-datatable-thead > tr > th {
@@ -86,13 +85,9 @@
 
 /* Push icon to right */
 ::ng-deep .p-datatable th .sort-icon {
-  margin-left: auto;
+  margin-right: auto;
   font-size: 12px;
 }
-
-
-
-
 
 /* Hide default PrimeNG paginator */
 ::ng-deep .p-paginator {
@@ -169,7 +164,7 @@
 }
 
 .page-number.active {
-  background-color: #F6F6F6;
+  background-color: #f6f6f6;
   color: #333;
   border-color: #1e5a96;
   font-weight: 600;
