@@ -38,6 +38,18 @@
   margin-bottom: 0;
 }
 
+::ng-deep .p-datatable table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+::ng-deep .p-datatable th,
+::ng-deep .p-datatable td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 ::ng-deep .p-datatable .p-datatable-thead > tr > th {
   background-color: #16427e;
   color: #fff;
@@ -88,6 +100,7 @@
   margin-left: auto;
   font-size: 20px;
   color: #165091;
+  transform: scaleX(0.7);
 }
 
 /* Hide default PrimeNG paginator */
