@@ -1,3 +1,46 @@
+<app-card title="Search Details">
+
+  <div class="flex gap-2 mt-3 items-end">
+    
+      <!-- Employee Name -->
+    <div class="field">
+      <label class="dropdown-title block mb-1">Employee Name</label>
+      <app-searchbar
+        [options]="employees()"
+        optionLabel="employeeName"
+        optionValue="employeeCode"
+        placeholder="Select Employee"
+        [multiple]="true"
+        [value]="employee()"
+        (valueChange)="employee.set($event)"
+      />
+    </div>
+
+    
+
+    <!-- Actions -->
+  
+
+      <app-button
+        text="Search"
+        color="danger">
+      </app-button>
+
+      <app-button
+        text="Excel Export"
+        color="success">
+      </app-button>
+
+      <app-button
+        text="Reset"
+        color="secondary">
+      </app-button>
+
+
+
+  </div>
+
+</app-card>
 <app-card [title]="'Employee Leave Status'">
   <app-table
     [data]="leaveData"
