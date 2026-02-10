@@ -1,11 +1,13 @@
-<div class="flex border-[#CCCCCC] border-[1.5px]">
-    <div >
-        <app-today-attendance></app-today-attendance>
+<app-card>
+    <div class="grid grid-cols-2">
+        <div class="left-container">
+            <app-today-attendance></app-today-attendance>
+        </div>
+        <div class="right-container">
+            <app-holiday-status></app-holiday-status>
+            <app-holiday-weekly></app-holiday-weekly>
+            <app-holiday-monthly></app-holiday-monthly>
+        </div>
     </div>
-    <div >
-        <app-holiday-status></app-holiday-status>
-        <app-holiday-weekly></app-holiday-weekly>
-        <app-holiday-monthly></app-holiday-monthly>
-    </div>
-</div>
+</app-card>
 
