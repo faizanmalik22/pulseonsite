@@ -1,6 +1,6 @@
-<div class="card">
+<div [class]="top() ? 'card-top' : 'card'">
   @if (title()) {
-    <div class="card-header">
+    <div [class]="top() ? 'card-header-top' : 'card-header'">
       <h3>{{ title() }}</h3>
     </div>
   }

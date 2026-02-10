@@ -1,12 +1,27 @@
+.card-top {
+  border: 1px solid #c3bfbf;
+  padding: 1px;
+  margin: 10px;
+}
+
 .card {
   border: 1px solid #ececec;
   padding: 1px;
   margin: 10px;
 }
 
+.card-header-top {
+  padding: 5px 0px;
+  margin-bottom: 5px;
+  border-radius: 4px 4px 0 0;
+  background-color: #f7f7f7;
+}
+
 .card-header {
   padding: 5px 0px;
   margin-bottom: 5px;
+  /* border-radius: 4px 4px 0 0; */
+  /* background-color:#f7f7f7; */
 }
 
 .card-content {
