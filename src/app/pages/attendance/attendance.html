@@ -1,3 +1,58 @@
+
+<app-card title="Search Details" [top]="true">
+
+  <div class=" mt-3 mb-5">
+    <div class="flex gap-2 items-center">
+      <!-- Employee Name -->
+    <div class="field flex items-center gap-1">
+      <label class="dropdown-title block mb-1">Employee Name: </label>
+      <app-searchbar
+        [options]="employees()"
+        optionLabel="employeeName"
+        optionValue="employeeCode"
+        placeholder="Select Employee"
+        [multiple]="true"
+        [value]="employee()"
+        (valueChange)="employee.set($event)"
+      />
+    </div>
+
+    <!-- DatePicker -->
+    <div class="field flex gap-1 items-center">
+      <label class="dropdown-title block mb-1">From: </label>
+      <p-datepicker [(ngModel)]="date1" [showIcon]="true" inputId="buttondisplay" [showOnFocus]="false" />
+    </div>
+    <div class="field flex gap-1 items-center">
+      <label class="dropdown-title block mb-1">To: </label>
+      <p-datepicker [(ngModel)]="date2" [showIcon]="true" inputId="buttondisplay" [showOnFocus]="false" />
+    </div>
+    </div>
+    
+
+    <!-- Actions -->
+    <div class="flex gap-3 mt-4">
+
+      <app-button
+        text="Search"
+        color="danger">
+      </app-button>
+
+      <app-button
+        text="Excel Export"
+        color="success">
+      </app-button>
+
+      <app-button
+        text="Reset"
+        color="secondary">
+      </app-button>
+
+    </div>
+
+  </div>
+
+</app-card>
+
 <app-card [title]="`Employee's Attendance Status`">
   <app-table
     [data]="attendanceData"
