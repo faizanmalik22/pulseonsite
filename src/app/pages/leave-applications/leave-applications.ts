@@ -3,20 +3,33 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { TableColumn, TableComponent } from '../../shared/table/table';
 import { CommonModule } from '@angular/common';
 import { Card } from '../../shared/card/card';
+import { FormsModule } from '@angular/forms';
+import { Searchbar } from '../../shared/searchbar/searchbar';
+import { Button } from '../../shared/button/button';
 
 interface LeaveApplicationsRecord {
   totalRecords: number;
   data: any[];
 }
+interface ApiResponse<T> {
+  data: T[];
+}
 
 @Component({
   selector: 'app-leave-applications',
-  imports: [CommonModule, TableComponent, Card],
+  imports: [CommonModule, TableComponent, Card, FormsModule,
+    Card,
+    Searchbar,
+    Button],
   templateUrl: './leave-applications.html',
   styleUrl: './leave-applications.css',
 })
 export class LeaveApplications implements OnInit {
   private http = inject(HttpClient);
+
+
+  employee = signal<any[]>([]);
+  employees = signal<any[]>([]);
 
   leaveData = signal<any[]>([]);
   rows = signal(5);
@@ -81,6 +94,9 @@ export class LeaveApplications implements OnInit {
         this.leaveData.set(transformed);
       },
       error: (err) => console.error(err),
+    });
+    this.http.get<ApiResponse<any>>('SampleJson/EmployeeProfile.json').subscribe({
+      next: (res) => this.employees.set(res.data ?? []),
     });
   }
 }
