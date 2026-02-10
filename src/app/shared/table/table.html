@@ -55,7 +55,7 @@
         <td>
           @switch (col.type) {
             @case ('image') {
-              <img title="img" [src]="col.imageMap?.[row[col.field]]" width="18" />
+              <img class="mx-auto" title="img" [src]="col.imageMap?.[row[col.field]]" width="18" />
             }
             @case ('boolean') {
               {{ row[col.field] ? 'Yes' : 'No' }}
