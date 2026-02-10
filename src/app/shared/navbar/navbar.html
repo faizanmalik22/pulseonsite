@@ -1,8 +1,8 @@
-<nav class="flex bg-white p-2 items-center justify-center w-full">
+<nav class="flex bg-white p-2 px-6 items-center justify-center w-full">
   @for (item of navItems; track item.route) {
     <button
       type="button"
-      class="whitespace-nowrap flex items-center justify-center px-8 py-3 rounded-t-lg font-medium transition-all border hover:bg-gray-100 hover:cursor-pointer"
+      class="flex-1 whitespace-nowrap flex items-center justify-center px-8 py-3 rounded-t-lg font-medium transition-all border hover:bg-gray-100 hover:cursor-pointer"
       [class.bg-[#E4E4E4]]="isActive(item.route)"
       [class.border-gray-300]="isActive(item.route)"
       [class.border-gray-200]="!isActive(item.route)"
