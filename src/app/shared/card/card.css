@@ -1,7 +1,7 @@
 .card-top {
   border: 1px solid #ececec;
-  border-radius: 4px 4px 0 0;
-  margin: 10px;
+  border-radius: 4px;
+  margin: 0px 10px 20px 10px;
 }
 
 .card {
@@ -13,7 +13,7 @@
 .card-header-top {
   padding: 5px 0px;
   margin-bottom: 5px;
-  border-radius: 4px 4px 0 0;
+  border-radius: 4px;
   background-color: #f7f7f7;
 }
 
