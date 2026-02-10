@@ -2,6 +2,7 @@
   <div class="rows-selector-container">
     <label>Show</label>
     <select
+      title="rows"
       class="rows-dropdown"
       [ngModel]="currentRows()"
       (change)="onRowsChange($event)"
@@ -18,6 +19,8 @@
   #table
   [pt]="ptTable"
   [value]="data()"
+  [scrollable]="true"
+  scrollHeight="400px"
   [rows]="currentRows()"
   [paginator]="paginator"
   [globalFilterFields]="globalFilterFields"
@@ -29,7 +32,12 @@
     <tr>
       @for (col of columns; track col.field) {
         <th [pSortableColumn]="col.sortable === false ? undefined : col.field">
-          {{ col.header }}
+          <span class="th-content">
+            <span class="th-title">{{ col.header }}</span>
+            @if (col.sortable !== false) {
+              <i class="fas fa-sort sort-icon"></i>
+            }
+          </span>
         </th>
       }
     </tr>
@@ -47,7 +55,7 @@
         <td>
           @switch (col.type) {
             @case ('image') {
-              <img [src]="col.imageMap?.[row[col.field]]" width="18" />
+              <img class="mx-auto" title="img" [src]="col.imageMap?.[row[col.field]]" width="18" />
             }
             @case ('boolean') {
               {{ row[col.field] ? 'Yes' : 'No' }}
@@ -55,7 +63,7 @@
             @case ('date') {
               {{ row[col.field] | date: col.dateFormat ?? 'dd-MM-yyyy' }}
               @if (col.showDay) {
-                - {{ row[col.field] | date:'EEEE' }}
+                - {{ row[col.field] | date: 'EEEE' }}
               }
             }
             @default {
@@ -70,7 +78,9 @@
 
 @if (paginator && data().length > 0) {
   <div class="custom-paginator">
-    <button class="paginator-button" (click)="handlePrevious()" [disabled]="!canGoPrevious()">Previous</button>
+    <button class="paginator-button" (click)="handlePrevious()" [disabled]="!canGoPrevious()">
+      Previous
+    </button>
 
     <div class="page-numbers">
       @for (page of paginatedPages(); track page) {

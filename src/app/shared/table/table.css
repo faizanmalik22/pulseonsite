@@ -36,16 +36,27 @@
 /* Table Styling */
 ::ng-deep .p-datatable {
   margin-bottom: 0;
-  
+}
+
+::ng-deep .p-datatable table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+::ng-deep .p-datatable th,
+::ng-deep .p-datatable td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 ::ng-deep .p-datatable .p-datatable-thead > tr > th {
-  background-color: #1e5a96;
+  background-color: #16427e;
   color: #fff;
   padding: 12px;
   text-align: left;
   font-weight: 600;
-  border: 1px solid #1e5a96;
+  border: 1px solid #16427e;
   font-size: 14px;
 }
 
@@ -87,12 +98,10 @@
 /* Push icon to right */
 ::ng-deep .p-datatable th .sort-icon {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 20px;
+  color: #165091;
+  transform: scaleX(0.7);
 }
-
-
-
-
 
 /* Hide default PrimeNG paginator */
 ::ng-deep .p-paginator {
@@ -124,9 +133,9 @@
 }
 
 .paginator-button:hover:not(:disabled) {
-  background-color: #1e5a96;
+  background-color: #16427e;
   color: #fff;
-  border-color: #1e5a96;
+  border-color: #16427e;
 }
 
 .paginator-button:disabled {
@@ -169,9 +178,9 @@
 }
 
 .page-number.active {
-  background-color: #F6F6F6;
+  background-color: #f6f6f6;
   color: #333;
-  border-color: #1e5a96;
+  border-color: #16427e;
   font-weight: 600;
 }
 

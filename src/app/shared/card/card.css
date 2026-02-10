@@ -1,25 +1,20 @@
 .card-top {
-  border: 1px solid #C3BFBF;
-  /* padding: 1px; */
-  margin: 10px;
+  border: 1px solid #ececec;
   border-radius: 4px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin: 0px 10px 20px 10px;
 }
 
-
 .card {
-  border: 1px solid #C3BFBF;
-  /* padding: 1px; */
+  border: 1px solid #ececec;
+  padding: 1px;
   margin: 10px;
-  /* border-radius: 4px; */
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .card-header-top {
   padding: 5px 0px;
   margin-bottom: 5px;
-  border-radius: 4px 4px 0 0;
-  background-color:#f7f7f7;
+  border-radius: 4px;
+  background-color: #f7f7f7;
 }
 
 .card-header {
@@ -29,11 +24,11 @@
   /* background-color:#f7f7f7; */
 }
 
-.card-content{
-    margin: 15px;
+.card-content {
+  margin: 15px;
 }
 
 h3 {
   margin: 0 0 0 15px;
-  color: #C2185B;
+  color: #c2185b;
 }

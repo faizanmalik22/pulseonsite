@@ -1,8 +1,6 @@
-<app-card title="Search Details">
-
+<app-card title="Search Details" [top]="true">
   <div class="flex gap-2 mt-3 items-end">
-    
-      <!-- Employee Name -->
+    <!-- Employee Name -->
     <div class="field flex items-center gap-1">
       <label class="dropdown-title block mb-1">Employee Name:</label>
       <app-searchbar
@@ -16,30 +14,14 @@
       />
     </div>
 
-    
-
     <!-- Actions -->
-  
 
-      <app-button
-        text="Search"
-        color="danger">
-      </app-button>
+    <app-button text="Search" color="danger"> </app-button>
 
-      <app-button
-        text="Excel Export"
-        color="success">
-      </app-button>
+    <app-button text="Excel Export" color="success"> </app-button>
 
-      <app-button
-        text="Reset"
-        color="secondary">
-      </app-button>
-
-
-
+    <app-button text="Reset" color="secondary"> </app-button>
   </div>
-
 </app-card>
 <app-card [title]="'Employee Leave Status'">
   <app-table
