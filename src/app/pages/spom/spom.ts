@@ -18,14 +18,7 @@ interface ApiResponse<T> {
 @Component({
   selector: 'app-spom',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    TableComponent,
-    Card,
-    Searchbar,
-    Button,
-  ],
+  imports: [CommonModule, FormsModule, TableComponent, Card, Searchbar, Button],
   templateUrl: './spom.html',
   styleUrls: ['./spom.css'],
 })
@@ -42,8 +35,23 @@ export class Spom implements OnInit {
   month = signal<string | null>(null);
   citation = signal('');
 
- //dropdown data
+  //dropdown data
   employees = signal<any[]>([]);
+
+  monthOrderMap: Record<string, number> = {
+    January: 1,
+    February: 2,
+    March: 3,
+    April: 4,
+    May: 5,
+    June: 6,
+    July: 7,
+    August: 8,
+    September: 9,
+    October: 10,
+    November: 11,
+    December: 12,
+  };
 
   private readonly allMonths = [
     { name: 'January', value: 'Jan' },
@@ -67,24 +75,23 @@ export class Spom implements OnInit {
 
   //month filter
   months = computed(() => {
-  const rawYear = this.year();
-  if (rawYear == null) return [];
+    const rawYear = this.year();
+    if (rawYear == null) return [];
 
-  const y = Number(rawYear);
+    const y = Number(rawYear);
 
-  // Previous year → all months
-  if (y < this.currentYear) {
-    return this.allMonths;
-  }
+    // Previous year → all months
+    if (y < this.currentYear) {
+      return this.allMonths;
+    }
 
-  // Current year → past + current month only
-  if (y === this.currentYear) {
-    return this.allMonths.slice(0, this.currentMonthIndex + 1);
-  }
+    // Current year → past + current month only
+    if (y === this.currentYear) {
+      return this.allMonths.slice(0, this.currentMonthIndex + 1);
+    }
 
-  return [];
-});
-
+    return [];
+  });
 
   //Reset month when year changes
   private prevYear: number | null = null;
@@ -105,7 +112,7 @@ export class Spom implements OnInit {
 
   spomColumns: TableColumn[] = [
     { field: 'employeeDisplay', header: 'Employee Name', sortable: true },
-    { field: 'month', header: 'Month', sortable: true },
+    { field: 'month', header: 'Month', sortable: true, sortField: 'monthOrder' },
     { field: 'year', header: 'Year', sortable: true },
     { field: 'citation', header: 'Opening Citation', sortable: true },
     { field: 'nominatedBy', header: 'Nominated By', sortable: true },
@@ -117,6 +124,7 @@ export class Spom implements OnInit {
         const transformed = (res.nominations ?? []).map((n) => ({
           ...n,
           employeeDisplay: `${n.employee} (${n.employeeCode})`,
+          monthOrder: this.monthOrderMap[n.month] ?? 0,
         }));
         this.spomData.set(transformed);
       },
@@ -130,10 +138,10 @@ export class Spom implements OnInit {
   //nominate button
   nominate(): void {
     if (!this.employee() || !this.year() || !this.month() || !this.citation()) {
-     alert('Form incomplete');
+      alert('Form incomplete');
       return;
     }
-  
+
     //console.log('year signal:', this.year(), typeof this.year());
 
     console.log('Nomination Submitted', {

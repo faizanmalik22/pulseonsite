@@ -11,6 +11,7 @@ export interface TableColumn {
   imageMap?: Record<string, string>;
   dateFormat?: string;
   showDay?: boolean;
+  sortField?: string;
 }
 
 @Component({
@@ -75,13 +76,13 @@ export class TableComponent {
 
   handlePrevious() {
     if (!this.canGoPrevious()) return;
-    this.currentPage.update(p => p - 1);
+    this.currentPage.update((p) => p - 1);
     this.table.first = this.currentPage() * this.currentRows();
   }
 
   handleNext() {
     if (!this.canGoNext()) return;
-    this.currentPage.update(p => p + 1);
+    this.currentPage.update((p) => p + 1);
     this.table.first = this.currentPage() * this.currentRows();
   }
 
