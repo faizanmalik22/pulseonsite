@@ -1,19 +1,22 @@
-<div class="p-4 bg-white h-full flex flex-col">
-  <!-- Header Section -->
-  <div class="flex justify-between items-center mb-2">
-    <h3 class="text-[#ce185b] text-lg font-semibold m-0">Today's Attendance</h3>
-    <span class="text-gray-500 text-sm">{{ displayDate }}</span>
+<div class="flex flex-col h-full bg-white p-5">
+
+  <div class="flex justify-between items-end mb-4 border-b-0">
+    <h2 class="text-[#C2185B] text-[1.25rem] font-medium leading-none m-0">
+      Today's Attendance
+    </h2>
+    <span class="text-[#6C757D] text-sm font-normal">
+      {{ displayDate }}
+    </span>
   </div>
 
-  <!-- Reusable Table -->
-  <div class="grow border border-gray-200 rounded overflow-hidden">
+  <!-- 'h-80' forces a fixed height, making the table scrollable internally -->
+  <div class="w-full border border-[#DEE2E6] h-80 overflow-hidden">
     <app-table [data]="todayData" [columns]="columns" [paginator]="false" [rows]="undefined"
       [showNumberOfRowsSelection]="false">
     </app-table>
   </div>
 
-  <!-- Legend -->
-  <div class="mt-2">
+  <div class="mt-3">
     <app-attendance-legend></app-attendance-legend>
   </div>
 </div>

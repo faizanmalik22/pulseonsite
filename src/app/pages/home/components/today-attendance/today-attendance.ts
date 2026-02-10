@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { TableColumn, TableComponent } from '../../../../shared/table/table';
 import { AttendanceLegend } from '../../../../shared/attendance-legend/attendance-legend';
@@ -12,20 +12,19 @@ interface AttendanceRecord {
   selector: 'app-today-attendance',
   standalone: true,
   imports: [CommonModule, TableComponent, AttendanceLegend],
+  providers: [DatePipe],
   templateUrl: './today-attendance.html',
   styleUrl: './today-attendance.css',
 })
 export class TodayAttendance {
   private http = inject(HttpClient);
+  private datePipe = inject(DatePipe);
 
-  // Signals for table data
   todayData = signal<any[]>([]);
 
-  // Hardcoded date to match screenshot "19 Jan 2026"
-  // In real app, use new Date()
-  displayDate = '19 Jan 2026, Monday';
+  // Dynamic Today's Date formatted like "10 Feb 2026, Tuesday"
+  displayDate = this.datePipe.transform(new Date(), 'dd MMM yyyy, EEEE');
 
-  // Table Configuration
   columns: TableColumn[] = [
     {
       field: 'employeeDisplay',
@@ -39,20 +38,19 @@ export class TodayAttendance {
       sortable: true,
       imageMap: {
         PRESENT: 'img/right.svg',
-        ABSENT: 'img/cross.svg',
+        ABSENT: 'img/cross1.svg',
         LEAVE: 'img/circle-l.svg',
-        HOLIDAY: 'img/circle-h.svg',
-        WFH: 'img/right.svg', // Assuming WFH is considered present or has specific icon
+        HOLIDAY: 'img/holiday-icon.png',
+        WFH: 'img/right.svg',
       },
     },
   ];
 
   ngOnInit() {
-    this.http.get<AttendanceRecord>('SampleJson/AttendanceStatus.json').subscribe({
+    this.http.get<AttendanceRecord>('/SampleJson/AttendanceStatus.json').subscribe({
       next: (res) => {
-        // Filter or just take first 5 to match the small widget view
-        // The screenshot shows specific data, so we map it here
-        const transformed = (res.data ?? []).slice(0, 6).map((row) => ({
+        // In a real app, you would filter by date here: .filter(x => x.date === today)
+        const transformed = (res.data ?? []).map((row) => ({
           ...row,
           employeeDisplay: `${row.employeeName} (${row.employeeCode})`,
         }));
