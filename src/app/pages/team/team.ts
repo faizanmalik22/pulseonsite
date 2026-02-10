@@ -128,4 +128,14 @@ export class Team implements OnInit {
   this.teamData.set(filteredData);
 }
 
+onReset() {
+  // clear selected dropdown values
+  this.employee.set([]);
+  this.designation.set([]);
+
+  // restore original table data
+  this.teamData.set(this.originalTeamData());
+}
+
+
 }
