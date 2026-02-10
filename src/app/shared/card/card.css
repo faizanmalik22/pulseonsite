@@ -1,6 +1,6 @@
 .card-top {
-  border: 1px solid #c3bfbf;
-  padding: 1px;
+  border: 1px solid #ececec;
+  border-radius: 4px 4px 0 0;
   margin: 10px;
 }
 
