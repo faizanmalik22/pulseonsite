@@ -1,0 +1,17 @@
+/* Ensure the table fills the widget */
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Custom overrides for the widget look */
+::ng-deep .p-datatable-wrapper {
+  max-height: 400px;
+  /* Adjust based on your layout needs */
+  overflow-y: auto;
+}
+
+/* Hide table bottom border to blend with container */
+::ng-deep .p-datatable {
+  border: none !important;
+}
