@@ -38,7 +38,7 @@ export class TodayAttendance {
       sortable: true,
       imageMap: {
         PRESENT: 'img/right.svg',
-        ABSENT: 'img/cross1.svg',
+        ABSENT: 'img/cross.svg',
         LEAVE: 'img/circle-l.svg',
         HOLIDAY: 'img/holiday-icon.png',
         WFH: 'img/right.svg',
