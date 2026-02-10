@@ -17,27 +17,22 @@ interface TeamRecord {
 
 @Component({
   selector: 'app-team',
-  imports: [CommonModule, TableComponent, Card, FormsModule,
-    Card,
-    Searchbar,
-    Button],
+  imports: [CommonModule, TableComponent, Card, FormsModule, Card, Searchbar, Button],
   templateUrl: './team.html',
   styleUrl: './team.css',
 })
 export class Team implements OnInit {
   private http = inject(HttpClient);
-  //******************************* 
-    employee = signal<any[]>([]);
+  //*******************************
+  employee = signal<any[]>([]);
   designation = signal<any[]>([]);
 
   // dummy dropdown data
   employees = signal<any[]>([]);
 
-  designations = signal<{ name: string; value: string }[]>([
-  { name: '', value: '' },
-]);
-//******************************* 
-
+  designations = signal<{ name: string; value: string }[]>([{ name: '', value: '' }]);
+  //*******************************
+  originalTeamData = signal<any[]>([]);
 
   teamData = signal<any[]>([]);
   rows = signal(5);
@@ -88,21 +83,20 @@ export class Team implements OnInit {
           probationDueDate: row.probationDueDate ? new Date(row.probationDueDate) : null,
         }));
 
+        this.originalTeamData.set(transformed);
         this.teamData.set(transformed);
 
         //////////************ */
         const uniqueDesignations = Array.from(
-        new Set((res.data ?? []).map(emp => emp.designation))
-      ).map(designation => ({
-        name: designation,
-        value: designation,
-      }));
+          new Set((res.data ?? []).map((emp) => emp.designation)),
+        ).map((designation) => ({
+          name: designation,
+          value: designation,
+        }));
 
-      this.designations.set([
-        ...uniqueDesignations,
-      ]);
+        this.designations.set([...uniqueDesignations]);
 
-      //********************* */
+        //********************* */
       },
       error: (err) => console.error(err),
     });
@@ -110,5 +104,38 @@ export class Team implements OnInit {
       next: (res) => this.employees.set(res.data ?? []),
     });
   }
+
+  onSearch() {
+  let filteredData = this.originalTeamData();
+
+  const selectedEmployees = this.employee();
+  const selectedDesignations = this.designation();
+
+  // filter by employee
+  if (selectedEmployees.length > 0) {
+    filteredData = filteredData.filter((row) =>
+      selectedEmployees.includes(row.employeeCode)
+    );
+  }
+
+  // filter by designation
+  if (selectedDesignations.length > 0) {
+    filteredData = filteredData.filter((row) =>
+      selectedDesignations.includes(row.designation)
+    );
+  }
+
+  this.teamData.set(filteredData);
+}
+
+onReset() {
+  // clear selected dropdown values
+  this.employee.set([]);
+  this.designation.set([]);
+
+  // restore original table data
+  this.teamData.set(this.originalTeamData());
+}
+
 
 }
