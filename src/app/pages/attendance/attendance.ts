@@ -6,8 +6,7 @@ import { Card } from '../../shared/card/card';
 import { DatePickerModule } from 'primeng/datepicker';
 import { FormsModule } from '@angular/forms';
 import { Searchbar } from '../../shared/searchbar/searchbar';
-import { Button } from '../../shared/button/button';
-
+import { AttendanceLegend } from "../../shared/attendance-legend/attendance-legend";
 
 interface AttendanceRecord {
   totalRecords: number;
@@ -19,11 +18,7 @@ interface ApiResponse<T> {
 
 @Component({
   selector: 'app-attendance',
-  imports: [CommonModule, TableComponent, Card, FormsModule,
-    Card,
-    Searchbar,
-    Button,
-  DatePickerModule],
+  imports: [CommonModule, TableComponent, Card, FormsModule, Card, Searchbar, DatePickerModule, AttendanceLegend],
   templateUrl: './attendance.html',
   styleUrl: './attendance.css',
 })
