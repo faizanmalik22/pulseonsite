@@ -6,7 +6,7 @@ import { Card } from '../../shared/card/card';
 import { DatePickerModule } from 'primeng/datepicker';
 import { FormsModule } from '@angular/forms';
 import { Searchbar } from '../../shared/searchbar/searchbar';
-import { AttendanceLegend } from "../../shared/attendance-legend/attendance-legend";
+import { AttendanceLegend } from '../../shared/attendance-legend/attendance-legend';
 
 interface AttendanceRecord {
   totalRecords: number;
@@ -18,7 +18,16 @@ interface ApiResponse<T> {
 
 @Component({
   selector: 'app-attendance',
-  imports: [CommonModule, TableComponent, Card, FormsModule, Card, Searchbar, DatePickerModule, AttendanceLegend],
+  imports: [
+    CommonModule,
+    TableComponent,
+    Card,
+    FormsModule,
+    Card,
+    Searchbar,
+    DatePickerModule,
+    AttendanceLegend,
+  ],
   templateUrl: './attendance.html',
   styleUrl: './attendance.css',
 })
@@ -37,6 +46,8 @@ export class Attendance implements OnInit {
     {
       field: 'employeeDisplay',
       header: 'Employee Name',
+      width: '30%',
+      minWidth: '200px',
     },
     {
       field: 'attendanceDisplayDate',
@@ -44,6 +55,8 @@ export class Attendance implements OnInit {
       type: 'date',
       dateFormat: 'dd-MM-yyyy',
       showDay: true,
+      width: '20%',
+      minWidth: '200px',
     },
     {
       field: 'attendanceStatus',
@@ -56,6 +69,8 @@ export class Attendance implements OnInit {
         HOLIDAY: 'img/circle-h.svg',
         WFH: 'img/right.svg',
       },
+      width: '12%',
+      minWidth: '200px',
     },
     {
       field: 'workFromHome',
@@ -65,8 +80,10 @@ export class Attendance implements OnInit {
         true: 'img/circle-h.svg',
         false: 'img/cross.svg',
       },
+      width: '20%',
+      minWidth: '200px',
     },
-    { field: 'remark', header: 'Remark', sortable: false },
+    { field: 'remark', header: 'Remark', sortable: false, width: '25%', minWidth: '200px' },
   ];
 
   globalFilterFields = ['employeeName', 'employeeCode', 'attendanceStatus'];
