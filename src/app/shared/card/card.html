@@ -1,7 +1,11 @@
 <div [class]="top() ? 'card-top' : 'card'">
   @if (title()) {
     <div [class]="top() ? 'card-header-top' : 'card-header'">
-      <h3>{{ title() }}</h3>
+      <div class="card-header-content">
+        <h3>{{ title() }}</h3>
+        <!-- Optional header slot for legend, actions, etc -->
+        <ng-content select="[card-header-slot]"></ng-content>
+      </div>
     </div>
   }
 
