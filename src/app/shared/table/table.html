@@ -31,7 +31,7 @@
   <ng-template pTemplate="header">
     <tr>
       @for (col of columns; track col.field) {
-        <th [pSortableColumn]="col.sortable === false ? undefined : col.field">
+        <th [pSortableColumn]="col.sortable === false ? undefined : col.sortField || col.field">
           <span class="th-content">
             <span class="th-title">{{ col.header }}</span>
             @if (col.sortable !== false) {
