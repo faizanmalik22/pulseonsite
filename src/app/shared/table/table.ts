@@ -12,6 +12,8 @@ export interface TableColumn {
   dateFormat?: string;
   showDay?: boolean;
   sortField?: string;
+  width?: string;
+  minWidth?: string;
 }
 
 @Component({

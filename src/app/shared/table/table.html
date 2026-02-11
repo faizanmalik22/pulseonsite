@@ -26,12 +26,16 @@
   [globalFilterFields]="globalFilterFields"
   sortMode="multiple"
   showGridlines
-  [tableStyle]="{ 'min-width': '50rem' }"
+  [tableStyle]="{ 'table-layout': 'fixed', 'min-width': '100%' }"
 >
   <ng-template pTemplate="header">
     <tr>
       @for (col of columns; track col.field) {
-        <th [pSortableColumn]="col.sortable === false ? undefined : col.sortField || col.field">
+        <th
+          [pSortableColumn]="col.sortable === false ? undefined : col.sortField || col.field"
+          [style.width]="col.width"
+          [style.minWidth]="col.minWidth"
+        >
           <span class="th-content">
             <span class="th-title">{{ col.header }}</span>
             @if (col.sortable !== false) {
@@ -52,7 +56,11 @@
   <ng-template pTemplate="body" let-row>
     <tr>
       @for (col of columns; track col.field) {
-        <td>
+        <td
+          [style.width]="col.width"
+          [style.minWidth]="col.minWidth"
+          class="whitespace-nowrap overflow-hidden text-ellipsis"
+        >
           @switch (col.type) {
             @case ('image') {
               <img class="mx-auto" title="img" [src]="col.imageMap?.[row[col.field]]" width="18" />
