@@ -22,7 +22,6 @@ interface ApiResponse<T> {
   imports: [CommonModule, TableComponent, Card, FormsModule,
     Card,
     Searchbar,
-    Button,
   DatePickerModule],
   templateUrl: './attendance.html',
   styleUrl: './attendance.css',
