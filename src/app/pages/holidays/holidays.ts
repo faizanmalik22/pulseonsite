@@ -20,15 +20,17 @@ export class Holidays {
   holidayData = signal<any[]>([]);
 
   holidayColumns: TableColumn[] = [
-    { field: 'type', header: 'Holiday Type', sortable: false },
-    { field: 'name', header: 'Holiday Name', sortable: false },
-    { field: 'weekday', header: 'Week Day', sortable: false },
+    { field: 'type', header: 'Holiday Type', sortable: false, width: '29%', minWidth: '200px' },
+    { field: 'name', header: 'Holiday Name', sortable: false, width: '29%', minWidth: '200px' },
+    { field: 'weekday', header: 'Week Day', sortable: false, width: '27%', minWidth: '200px' },
     {
       field: 'date',
       header: 'Date',
       type: 'date',
       sortable: false,
       dateFormat: 'dd-MM-yyyy',
+      width: '15%',
+      minWidth: '200px',
     },
   ];
 
