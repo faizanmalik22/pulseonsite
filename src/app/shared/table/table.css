@@ -43,11 +43,16 @@
   width: 100%;
 }
 
-::ng-deep .p-datatable th,
-::ng-deep .p-datatable td {
+::ng-deep .p-datatable th {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+::ng-deep .p-datatable td {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
 }
 
 ::ng-deep .p-datatable .p-datatable-thead > tr > th {
@@ -193,4 +198,12 @@
   font-size: 14px;
   color: #333;
   font-weight: 500;
+}
+
+/* Make cell content scrollable if too long */
+.cell-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
 }

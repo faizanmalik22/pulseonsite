@@ -56,11 +56,7 @@
   <ng-template pTemplate="body" let-row>
     <tr>
       @for (col of columns; track col.field) {
-        <td
-          [style.width]="col.width"
-          [style.minWidth]="col.minWidth"
-          class="whitespace-nowrap overflow-hidden text-ellipsis"
-        >
+        <td [style.width]="col.width" [style.minWidth]="col.minWidth" class="whitespace-nowrap">
           @switch (col.type) {
             @case ('image') {
               <img class="mx-auto" title="img" [src]="col.imageMap?.[row[col.field]]" width="18" />
@@ -75,7 +71,9 @@
               }
             }
             @default {
-              {{ row[col.field] }}
+              <div class="cell-scroll">
+                {{ row[col.field] }}
+              </div>
             }
           }
         </td>

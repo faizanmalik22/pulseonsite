@@ -1,4 +1,8 @@
-<div [class]="top() ? 'card-top' : 'card'">
+<div
+  [class.card-top]="top() && bordered()"
+  [class.card]="!top() && bordered()"
+  [class.no-border]="!bordered()"
+>
   @if (title()) {
     <div [class]="top() ? 'card-header-top' : 'card-header'">
       <div class="card-header-content">

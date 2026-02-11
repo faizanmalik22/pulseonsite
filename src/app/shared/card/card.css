@@ -21,6 +21,8 @@
   padding: 5px 0px;
   margin-bottom: 5px;
   padding-top: 15px;
+  font-weight: 420;
+  font-size: 21px;
 }
 
 .card-header-content {
@@ -39,4 +41,8 @@ h3 {
   margin: 0;
   color: #c2185b;
   padding-left: 15px;
-} 
+}
+
+.no-border {
+  border: none !important;
+}

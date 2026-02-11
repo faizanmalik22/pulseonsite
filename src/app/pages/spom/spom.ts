@@ -111,11 +111,36 @@ export class Spom implements OnInit {
   rows = signal(5);
 
   spomColumns: TableColumn[] = [
-    { field: 'employeeDisplay', header: 'Employee Name', sortable: true },
-    { field: 'month', header: 'Month', sortable: true, sortField: 'monthOrder' },
-    { field: 'year', header: 'Year', sortable: true },
-    { field: 'citation', header: 'Opening Citation', sortable: true },
-    { field: 'nominatedBy', header: 'Nominated By', sortable: true },
+    {
+      field: 'employeeDisplay',
+      header: 'Employee Name',
+      sortable: true,
+      width: '17%',
+      minWidth: '200px',
+    },
+    {
+      field: 'month',
+      header: 'Month',
+      sortable: true,
+      sortField: 'monthOrder',
+      width: '9%',
+      minWidth: '200px',
+    },
+    { field: 'year', header: 'Year', sortable: true, width: '6%', minWidth: '200px' },
+    {
+      field: 'citation',
+      header: 'Opening Citation',
+      sortable: true,
+      width: '50%',
+      minWidth: '200px',
+    },
+    {
+      field: 'nominatedBy',
+      header: 'Nominated By',
+      sortable: true,
+      width: '22%',
+      minWidth: '200px',
+    },
   ];
 
   ngOnInit(): void {
