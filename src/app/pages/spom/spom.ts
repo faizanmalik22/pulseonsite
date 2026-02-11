@@ -123,7 +123,7 @@ export class Spom implements OnInit {
       header: 'Month',
       sortable: true,
       sortField: 'monthOrder',
-      width: '8%',
+      width: '9%',
       minWidth: '200px',
     },
     { field: 'year', header: 'Year', sortable: true, width: '6%', minWidth: '200px' },
@@ -138,7 +138,7 @@ export class Spom implements OnInit {
       field: 'nominatedBy',
       header: 'Nominated By',
       sortable: true,
-      width: '19%',
+      width: '22%',
       minWidth: '200px',
     },
   ];
