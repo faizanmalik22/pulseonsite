@@ -1,66 +1,46 @@
-
-
 <app-card title="Search Details" [top]="true">
-
-  <div class=" mt-3 items-end">
+  <div class="mt-3 items-end">
     <div class="flex gap-2">
       <!-- Employee Name -->
-    <div class="field">
-      <label class="dropdown-title block mb-1">Employee Name:</label>
-      <app-searchbar
-        [options]="employees()"
-        optionLabel="employeeName"
-        optionValue="employeeCode"
-        placeholder="Select Employee"
-        [multiple]="true"
-        [value]="employee()"
-        (valueChange)="employee.set($event)"
-      />
-    </div>
+      <div class="field">
+        <label class="dropdown-title block mb-1">Employee Name</label>
+        <app-searchbar
+          [options]="employees()"
+          optionLabel="employeeName"
+          optionValue="employeeCode"
+          placeholder="Select Employee"
+          [multiple]="true"
+          [value]="employee()"
+          (valueChange)="employee.set($event)"
+        />
+      </div>
 
-    <!-- Designation -->
-    <div class="field">
-      <label class="dropdown-title block mb-1">Designation</label>
-      <app-searchbar
-        [options]="designations()"
-        optionLabel="name"
-        optionValue="value"
-        placeholder="Select Designation"
-        [value]="designation()"
-        [multiple]="true"
-        (valueChange)="designation.set($event)"
-      />
+      <!-- Designation -->
+      <div class="field">
+        <label class="dropdown-title block mb-1">Designation</label>
+        <app-searchbar
+          [options]="designations()"
+          optionLabel="name"
+          optionValue="value"
+          placeholder="Select Designation"
+          [value]="designation()"
+          [multiple]="true"
+          (valueChange)="designation.set($event)"
+        />
+      </div>
     </div>
-    </div>
-    
 
     <!-- Actions -->
     <div class="flex gap-3 mt-4">
+      <app-button text="Search" color="danger" (click)="onSearch()"> </app-button>
 
-      <app-button
-        text="Search"
-        color="danger"
-        (click)="onSearch()">
-      </app-button>
+      <app-button text="Excel Export" color="success"> </app-button>
 
-      <app-button
-        text="Excel Export"
-        color="success">
-      </app-button>
-
-      <app-button
-        text="Reset"
-        color="secondary"
-        (click)="onReset()">
-      </app-button>
-
+      <app-button text="Reset" color="secondary" (click)="onReset()"> </app-button>
     </div>
-
   </div>
-
 </app-card>
 
- 
 <app-card [title]="'Employee Profile Status'">
   <app-table
     [data]="teamData"
