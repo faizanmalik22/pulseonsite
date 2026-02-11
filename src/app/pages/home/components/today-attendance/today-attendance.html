@@ -1,9 +1,6 @@
 <div class="flex flex-col h-full bg-white p-5">
-
   <div class="flex justify-between items-end mb-4 border-b-0">
-    <h2 class="text-[#C2185B] text-[1.25rem] font-medium leading-none m-0">
-      Today's Attendance
-    </h2>
+    <h2 class="text-[#C2185B] text-[1.25rem] font-medium leading-none m-0">Today's Attendance</h2>
     <span class="text-[#6C757D] text-sm font-normal">
       {{ displayDate }}
     </span>
@@ -11,8 +8,13 @@
 
   <!-- 'h-80' forces a fixed height, making the table scrollable internally -->
   <div class="w-full border border-[#DEE2E6] h-80 overflow-hidden">
-    <app-table [data]="todayData" [columns]="columns" [paginator]="false" [rows]="undefined"
-      [showNumberOfRowsSelection]="false">
+    <app-table
+      [data]="todayData"
+      [columns]="columns"
+      [paginator]="false"
+      [rows]="undefined"
+      [showNumberOfRowsSelection]="false"
+    >
     </app-table>
   </div>
 
