@@ -17,16 +17,12 @@ interface ApiResponse<T> {
 
 @Component({
   selector: 'app-leave-applications',
-  imports: [CommonModule, TableComponent, Card, FormsModule,
-    Card,
-    Searchbar,
-    Button],
+  imports: [CommonModule, TableComponent, Card, FormsModule, Card, Searchbar, Button],
   templateUrl: './leave-applications.html',
   styleUrl: './leave-applications.css',
 })
 export class LeaveApplications implements OnInit {
   private http = inject(HttpClient);
-
 
   employee = signal<any[]>([]);
   employees = signal<any[]>([]);
@@ -38,43 +34,59 @@ export class LeaveApplications implements OnInit {
     {
       field: 'employeeDisplay',
       header: 'Employee Name',
+      width: '17%',
+      minWidth: '200px',
     },
     {
       field: 'leaveType',
       header: 'Leave Type',
+      width: '13%',
+      minWidth: '200px',
     },
     {
       field: 'subType',
       header: 'Sub Type',
+      width: '11%',
+      minWidth: '200px',
     },
     {
       field: 'startDate',
       header: 'Start Date',
       type: 'date',
+      width: '10%',
+      minWidth: '200px',
     },
     {
       field: 'endDate',
       header: 'End Date',
       type: 'date',
+      width: '10%',
+      minWidth: '200px',
     },
     {
       field: 'applicationDate',
       header: 'Application Date',
       type: 'date',
+      width: '14%',
+      minWidth: '200px',
     },
     {
       field: 'isApproved',
-      header: 'Approved',
+      header: 'Is Approved',
       type: 'image',
       imageMap: {
         true: 'img/right.svg',
         false: 'img/cross.svg',
       },
+      width: '11%',
+      minWidth: '200px',
     },
     {
       field: 'remarks',
       header: 'Remarks',
       sortable: false,
+      width: '14%',
+      minWidth: '200px',
     },
   ];
 

@@ -41,27 +41,39 @@ export class Team implements OnInit {
     {
       field: 'employeeDisplay',
       header: 'Employee Name',
+      width: '17%',
+      minWidth: '220px',
     },
     {
       field: 'project',
       header: 'Project',
+      width: '18%',
+      minWidth: '180px',
     },
     {
       field: 'designation',
       header: 'Designation',
+      width: '17%',
+      minWidth: '180px',
     },
     {
       field: 'reportingManager',
       header: 'Reporting Manager',
+      width: '16%',
+      minWidth: '200px',
     },
     {
       field: 'probationStatus',
       header: 'Probation Status',
+      width: '15%',
+      minWidth: '180px',
     },
     {
       field: 'probationDueDate',
       header: 'Probation Due Date',
       type: 'date',
+      width: '17%',
+      minWidth: '200px',
     },
   ];
 
@@ -106,36 +118,30 @@ export class Team implements OnInit {
   }
 
   onSearch() {
-  let filteredData = this.originalTeamData();
+    let filteredData = this.originalTeamData();
 
-  const selectedEmployees = this.employee();
-  const selectedDesignations = this.designation();
+    const selectedEmployees = this.employee();
+    const selectedDesignations = this.designation();
 
-  // filter by employee
-  if (selectedEmployees.length > 0) {
-    filteredData = filteredData.filter((row) =>
-      selectedEmployees.includes(row.employeeCode)
-    );
+    // filter by employee
+    if (selectedEmployees.length > 0) {
+      filteredData = filteredData.filter((row) => selectedEmployees.includes(row.employeeCode));
+    }
+
+    // filter by designation
+    if (selectedDesignations.length > 0) {
+      filteredData = filteredData.filter((row) => selectedDesignations.includes(row.designation));
+    }
+
+    this.teamData.set(filteredData);
   }
 
-  // filter by designation
-  if (selectedDesignations.length > 0) {
-    filteredData = filteredData.filter((row) =>
-      selectedDesignations.includes(row.designation)
-    );
+  onReset() {
+    // clear selected dropdown values
+    this.employee.set([]);
+    this.designation.set([]);
+
+    // restore original table data
+    this.teamData.set(this.originalTeamData());
   }
-
-  this.teamData.set(filteredData);
-}
-
-onReset() {
-  // clear selected dropdown values
-  this.employee.set([]);
-  this.designation.set([]);
-
-  // restore original table data
-  this.teamData.set(this.originalTeamData());
-}
-
-
 }
