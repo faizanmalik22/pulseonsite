@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, isSignal, Signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
@@ -6,6 +6,13 @@ import { Injectable } from '@angular/core';
 export class ExcelExportService {
 
   constructor() { }
+
+  private getDataArray(data: any[]| Signal<any[]> = []): any[] {
+    if (isSignal(data)) {
+      return data();
+    }
+    return data;
+  }
 
   /**
    * Export data to Excel file
@@ -90,5 +97,36 @@ export class ExcelExportService {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  }
+
+  /**
+   * Export data with optional column mapping
+   * @param data Array of objects to export
+   * @param columns Column definitions (optional)
+   * @param fileName Name of the exported file
+   */
+  export(data: any[], columns: any[], fileName: string): void {
+    const dataArray = this.getDataArray(data);
+    
+    if (!dataArray || dataArray.length === 0) {
+      alert('No data available to export');
+      return;
+    }
+
+    try {
+      if (columns && columns.length > 0) {
+        const columnMap = columns.reduce((map, col) => {
+          map[col.header] = col.field;
+          return map;
+        }, {} as { [displayName: string]: string });
+        
+        this.exportWithCustomColumns(dataArray, columnMap, fileName);
+      } else {
+        this.exportToExcel(dataArray, fileName);
+      }
+    } catch (error) {
+      console.error('Error exporting to Excel:', error);
+      alert('Error exporting data');
+    }
   }
 }

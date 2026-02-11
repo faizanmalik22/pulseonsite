@@ -34,7 +34,7 @@
     <div class="flex gap-3 mt-4">
       <app-button text="Search" color="danger" (click)="onSearch()"> </app-button>
 
-      <app-button text="Excel Export" color="success"> </app-button>
+      <app-button (click)="exportToExcel()" text="Excel Export" color="success"> </app-button>
 
       <app-button text="Reset" color="secondary" (click)="onReset()"> </app-button>
     </div>

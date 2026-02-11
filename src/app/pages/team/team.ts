@@ -6,6 +6,7 @@ import { Card } from '../../shared/card/card';
 import { Searchbar } from '../../shared/searchbar/searchbar';
 import { FormsModule } from '@angular/forms';
 import { Button } from '../../shared/button/button';
+import { ExcelExportService } from '../../shared/excel-export/excel-export.service';
 
 interface ApiResponse<T> {
   data: T[];
@@ -86,6 +87,8 @@ export class Team implements OnInit {
     'probationStatus',
   ];
 
+  constructor(private excelExportService: ExcelExportService) { }
+
   ngOnInit() {
     this.http.get<TeamRecord>('SampleJson/EmployeeProfile.json').subscribe({
       next: (res) => {
@@ -143,5 +146,10 @@ export class Team implements OnInit {
 
     // restore original table data
     this.teamData.set(this.originalTeamData());
+  }
+  
+  exportToExcel() {    // Implement export functionality here
+    console.log('Exporting data:', this.teamData());
+    this.excelExportService.export(this.teamData(), this.teamColumns, 'TeamData');
   }
 }
